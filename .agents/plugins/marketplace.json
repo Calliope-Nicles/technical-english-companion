@@ -1,7 +1,7 @@
 {
   "name": "technical-english-companion-public",
   "interface": {
-    "displayName": "Technical English Companion"
+    "displayName": "Multilingual Terminology Companion"
   },
   "plugins": [
     {

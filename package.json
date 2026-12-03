@@ -1,7 +1,7 @@
 {
   "name": "dsh-plugin-technical-english-companion",
-  "version": "3.0.1",
-  "description": "专业英语术语伴学 / Technical English Companion. Learn software development terms in English while working in Chinese, Spanish, Japanese, or Korean.",
+  "version": "4.0.0",
+  "description": "多语言术语伴学 / Multilingual Terminology Companion. Learn software development terms with independent choices for the response and terminology languages.",
   "type": "module",
   "main": "src/dsh/index.mjs",
   "private": true,
@@ -21,6 +21,7 @@
     "src/dsh/adapter.mjs",
     "src/dsh/structured.mjs",
     "src/terminology.md",
+    "docs/guide-en.md",
     "docs/guide-es.md",
     "docs/guide-ja.md",
     "docs/guide-ko.md"

@@ -1,12 +1,22 @@
 {
   "hooks": {
-    "SessionStart": [
+    "UserPromptSubmit": [
       {
         "hooks": [
           {
             "type": "command",
-            "command": "/bin/cat \"${PLUGIN_ROOT}/src/terminology.md\"",
-            "statusMessage": "Loading Technical English Companion rules"
+            "command": "/bin/sh \"${PLUGIN_ROOT}/src/codex/settings.sh\" context"
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/bin/sh \"${PLUGIN_ROOT}/src/codex/settings.sh\" context"
           }
         ]
       }

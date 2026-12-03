@@ -36,7 +36,7 @@ export function createAdapter({ baseURL, resolveApiKey, fetch, onProviderStreamE
   });
   const piProvider = {
     id: provider,
-    name: 'Technical English Companion · DeepSeek',
+    name: 'Multilingual Terminology Companion · DeepSeek',
     getModels: () => models,
     auth: { apiKey: {
       name: 'DSH credentials',

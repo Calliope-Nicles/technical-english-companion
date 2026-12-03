@@ -1,0 +1,11 @@
+version = 1
+name = "多语言术语伴学"
+
+[setup]
+script = ""
+
+[[actions]]
+name = "语言"
+icon = "tool"
+command = "/bin/sh src/codex/settings.sh window"
+platform = "darwin"

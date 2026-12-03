@@ -1,48 +1,64 @@
-# Technical English Companion · Guía en español
+# Multilingual Terminology Companion · Guía en español
 
-[中文](../README.md) · [日本語](guide-ja.md) · [한국어](guide-ko.md)
+[中文](../README.md) · [English](guide-en.md) · [日本語](guide-ja.md) · [한국어](guide-ko.md)
 
-Esta extensión ayuda a aprender vocabulario de desarrollo de software mientras usas Codex o DeepSeek Harness (DSH). La versión `3.0.1` está dirigida a usuarios de chino, español, japonés y coreano en macOS. Admite DSH `0.2.2-rc.1` y `0.2.2-rc.3`. En `0.2.2-rc.3`, una pregunta real en chino con la entrada predeterminada y Flash / High pasó la comprobación de términos; las pruebas anteriores de los cuatro idiomas corresponden a `0.2.2-rc.1` y a la entrada dedicada.
+Esta extensión ayuda a aprender términos de desarrollo de software mientras usas Codex o DeepSeek Harness (DSH). La versión 4.0.0 está disponible para ambas herramientas en macOS.
 
 Si vienes del identificador anterior `technical-terms-en-zh` o `dsh-plugin-technical-terms-en-zh`, desactívalo antes de activar `technical-english-companion` o `dsh-plugin-technical-english-companion`. Mantén una sola copia habilitada. Puedes conservar tu instalación habitual y seguir el procedimiento siguiente en un entorno independiente.
 
-## Descargas
+## Descargas para macOS
 
-[Versión v3.0.1](https://github.com/Calliope-Nicles/technical-english-companion/releases/tag/v3.0.1) · [Paquete para Codex (.zip)](https://github.com/Calliope-Nicles/technical-english-companion/releases/download/v3.0.1/technical-english-companion-3.0.1.zip) · [Paquete para DSH (.tgz)](https://github.com/Calliope-Nicles/technical-english-companion/releases/download/v3.0.1/dsh-plugin-technical-english-companion-3.0.1.tgz) · [Sumas de verificación](https://github.com/Calliope-Nicles/technical-english-companion/releases/download/v3.0.1/SHA256SUMS)
+Descarga el ZIP para Codex o el archivo .tgz para DSH. [Descargas de v4.0.0](https://github.com/Calliope-Nicles/technical-english-companion/releases/tag/v4.0.0)
 
 ## Cómo funciona
 
-La explicación sigue el idioma de la conversación. Los términos técnicos seleccionados aparecen en inglés, con una definición breve en el idioma de la respuesta la primera vez. Ejemplo de formato esperado: `Cache (caché)`. En las menciones posteriores de la misma respuesta se usa `Cache`; en una nueva respuesta se vuelve a incluir la definición.
+Por defecto, la explicación y las definiciones siguen el idioma de la conversación y los términos técnicos se escriben en inglés. Puedes elegir ambos idiomas por separado. Por ejemplo, con narración en español y términos en japonés, la primera mención puede ser `キャッシュ (almacén temporal de datos)`. El resto de las menciones de esa respuesta usan `キャッシュ`. La primera mención de la siguiente respuesta vuelve a incluir la definición.
 
-Puedes indicar otro idioma o pedir que no se añadan términos en inglés. Una petición limitada a «esta respuesta» no se extiende a la siguiente; una petición como «a partir de ahora» se mantiene dentro del alcance que indiques. El código, los comandos, las rutas y las citas literales se conservan tal como están.
+Usa «en esta conversación» para mantener una elección y «solo en esta respuesta» para cambiar temporalmente cualquiera de los dos idiomas. Después de un cambio temporal, vuelve la elección de la conversación o el valor predeterminado. Una conversación nueva empieza con los valores predeterminados. El código, los comandos, las rutas y las citas literales se conservan tal como están.
 
 ## Instalar en Codex para Mac
 
-1. Obtén y descomprime el ZIP común `technical-english-companion-3.0.1.zip`. El archivo `.tgz` está destinado únicamente a DSH.
+1. Obtén y descomprime el ZIP común `technical-english-companion-4.0.0.zip`. El archivo `.tgz` está destinado únicamente a DSH.
 2. En el apartado de complementos de Codex, añade un mercado de complementos usando la ruta absoluta de la carpeta descomprimida. Debe contener `.codex-plugin/plugin.json` y `.agents/plugins/marketplace.json`.
-3. Busca el origen `Technical English Companion` e instala `technical-english-companion`. Comprueba la versión `3.0.1` y que esté habilitado. Mantén habilitado un solo origen de este complemento.
-4. En la configuración de hooks, revisa `SessionStart`. El comando debe usar `/bin/cat` para leer `src/terminology.md` dentro de la carpeta instalada. Revisa el contenido y confía en el hook antes de usarlo.
+3. Busca el origen `Multilingual Terminology Companion` e instala `technical-english-companion`. Comprueba la versión `4.0.0` y que esté habilitado. Mantén habilitado un solo origen de este complemento.
+4. En la configuración de hooks, revisa y autoriza `UserPromptSubmit` y `SessionStart`. Ambos ejecutan `src/codex/settings.sh context` para cargar tus preferencias.
 5. Abre una conversación nueva para comprobar el resultado.
+
+Para usar el menú **语言**, ejecuta estos comandos desde la carpeta descomprimida en macOS 14 o posterior con Python 3 y Swift 6. El menú permite elegir ambos idiomas y activar o desactivar las anotaciones.
+
+```sh
+python3 scripts/build_codex_menu_app.py --output-dir dist/codex-menu
+open "dist/codex-menu/术语设置.app"
+```
 
 Documentación oficial de Codex: [empaquetado e instalación local](https://developers.openai.com/plugins/build/plugins) y [revisión de hooks](https://learn.chatgpt.com/docs/hooks).
 
 ## Instalar en DSH para Mac
 
-Esta versión admite DSH `0.2.2-rc.1` y `0.2.2-rc.3` en macOS. La prueba real de `0.2.2-rc.3` se limita a una respuesta en chino con Flash / High y no equivale a una prueba completa de los cuatro idiomas. Usa el archivo `.tgz` sin descomprimirlo; la instalación por enlace a una carpeta puede no resolver la interfaz del anfitrión.
+El paquete admite la instalación en DSH `0.2.2-rc.1` y `0.2.2-rc.3` en macOS. Usa el archivo `.tgz` sin descomprimirlo; la instalación por enlace a una carpeta puede no resolver la interfaz del anfitrión.
 
-1. Guarda `dsh-plugin-technical-english-companion-3.0.1.tgz` sin descomprimir.
+Para la aplicación de escritorio, sustituye la ruta por la de tu descarga, ejecuta el comando y reinicia DSH.
+
+```sh
+companion_dsh="/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"
+"$companion_dsh" plugin --profile desktop add "/absolute/path/to/dsh-plugin-technical-english-companion-4.0.0.tgz" --offline --ignore-scripts
+```
+
+Para un perfil de terminal independiente, sigue estos pasos.
+
+1. Guarda `dsh-plugin-technical-english-companion-4.0.0.tgz` sin descomprimir.
 2. En Terminal, sustituye la ruta de `DSH_HOME` por una carpeta de prueba independiente y la ruta del archivo por la de tu descarga.
 
 ```sh
 export DSH_HOME="/absolute/path/to/isolated-dsh"
 companion_dsh="/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"
-"$companion_dsh" plugin --profile headless add "/absolute/path/to/dsh-plugin-technical-english-companion-3.0.1.tgz" --offline --ignore-scripts
+"$companion_dsh" plugin --profile headless add "/absolute/path/to/dsh-plugin-technical-english-companion-4.0.0.tgz" --offline --ignore-scripts
 "$companion_dsh" plugin --profile headless list --depth 0
 ```
 
-3. Comprueba que la lista incluya `dsh-plugin-technical-english-companion` y la versión `3.0.1`. Instalar el paquete no activa por sí solo la entrada dedicada.
+3. Comprueba que la lista incluya `dsh-plugin-technical-english-companion` y la versión `4.0.0`. Instalar el paquete no activa por sí solo la entrada dedicada.
 
-Para usar la entrada predeterminada, conserva el modelo que ya tengas configurado, comprueba que el componente `technical-english-companion` esté en ejecución y abre una conversación nueva. La prueba de esta entrada usó Flash / High; no exige crear una conexión dedicada. Los pasos 4–7 siguientes solo se necesitan para la entrada dedicada.
+Para usar la entrada predeterminada, conserva el modelo que ya tengas configurado, comprueba que el componente `technical-english-companion` esté en ejecución y abre una conversación nueva. Los pasos 4–7 son para la entrada dedicada.
 4. Necesitas una conexión existente compatible con Responses API (interfaz de solicitudes y respuestas estructuradas) y una Credential reference (nombre de una credencial ya guardada por DSH). El inicio de sesión de la aplicación no garantiza estos requisitos. Sin una conexión y una referencia compatibles, esta entrada no puede utilizarse; no necesitas abrir otra cuenta.
 5. Crea `$DSH_HOME/companion-test.yml` con el contenido siguiente. Sustituye la ruta por la de tu almacén existente, la dirección por la de tu servicio compatible y `EXISTING_CREDENTIAL_REFERENCE` por el nombre existente. `apiKeyEnv` recibe ese nombre, nunca la clave secreta. No copies el contenido del almacén.
 
@@ -85,19 +101,13 @@ La entrada dedicada es `technical-english-companion-responses`; su configuració
 
 ## Probar el uso
 
-Haz una pregunta normal, sin pegar las reglas del complemento:
+> En esta conversación, responde en español y usa el japonés para los términos técnicos. Explica cómo funciona la caché y cuándo se actualiza.
 
-> Explica en tres frases para qué sirve la caché, qué ocurre cuando caduca y cuándo conviene actualizarla. Menciona la caché en cada frase. Solo explica; no leas archivos ni uses herramientas.
+Comprueba que la narración y las definiciones estén en español, que los términos elegidos estén en japonés y que cada término conserve el mismo nombre en el resto de la respuesta. Puedes cambiar temporalmente el idioma de los términos:
 
-Comprueba que la respuesta esté en español, que la primera mención incluya una definición y que las siguientes usen el mismo nombre en inglés. Luego pregunta:
+> Solo en esta respuesta, usa términos en inglés. Da un ejemplo de cuándo actualizar la caché.
 
-> Da otro ejemplo de cuándo actualizar la caché.
-
-La nueva respuesta debe incluir de nuevo la definición en su primera mención. Para comprobar una excepción temporal, puedes pedir:
-
-> Solo en esta respuesta, usa únicamente español, sin términos en inglés.
-
-La siguiente pregunta normal vuelve al formato predeterminado.
+La siguiente pregunta normal vuelve a usar términos en japonés. En cada respuesta, la primera mención incluye una definición.
 
 ## Desactivar o desinstalar
 

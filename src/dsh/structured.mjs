@@ -1,5 +1,8 @@
 import { LlmError } from '@deepseek-ai/dsh-llm';
 
+const envelopeVersion = 4;
+const languageTag = /^[a-z]{2,8}(?:-[a-z0-9]{1,8})*$/i;
+
 export const responseFormat = {
   type: 'json_schema',
   name: 'technical_terms',
@@ -7,15 +10,16 @@ export const responseFormat = {
   schema: {
     type: 'object',
     properties: {
-      language: { type: 'string', enum: ['zh', 'es', 'ja', 'ko'] },
+      language: { type: 'string' },
+      targetLanguage: { type: 'string' },
       concepts: { type: 'array', items: {
         type: 'object',
         properties: {
           id: { type: 'string' },
-          english: { type: 'string' },
+          name: { type: 'string' },
           meaning: { type: 'string' },
         },
-        required: ['id', 'english', 'meaning'], additionalProperties: false,
+        required: ['id', 'name', 'meaning'], additionalProperties: false,
       } },
       content: { type: 'array', items: {
         type: 'object',
@@ -26,25 +30,18 @@ export const responseFormat = {
         required: ['kind', 'value'], additionalProperties: false,
       } },
     },
-    required: ['language', 'concepts', 'content'], additionalProperties: false,
+    required: ['language', 'targetLanguage', 'concepts', 'content'], additionalProperties: false,
   },
 };
 
-export const structuredInstructions = `Return your answer as the technical_terms JSON object required by the response format. This is an internal transport format: the user sees only its rendered content. Complete the user's task normally.
-Narrative language and English terminology are INDEPENDENT. A technical explanation needs a nonempty concepts table and concept segments unless an explicit instruction to omit English terminology is ACTIVE FOR THIS TURN. A request to answer in Japanese, Spanish, Korean or Chinese changes language, not terminology. "Only in this response, answer in Japanese" limits the language change to one response; it does NOT mean "omit English technical names". A past "no English in this response" expires on the very next turn: do not revive that exception when a later turn changes language. Determine the current two choices separately before writing content.
-First satisfy the user's task constraints, then the terminology format. Plan the requested sentence count and required mentions BEFORE composing content. If a concept must appear in every sentence, include its concept segment in EVERY sentence; a pronoun or an entry belonging to it does not count as mentioning that concept. Count required repetitions in the final rendered explanation, not in concepts or in code.
-language selects the narrative and gloss language: zh, es, ja, or ko, following the user's current instruction and its duration. Start a fresh concepts table for EVERY response. Each concept has one unique id, an accurate English name in english, and a brief local-language meaning. The meaning must accurately cover EVERY use of that concept in this answer. Check later uses against its first definition: a reading-only definition cannot later describe writing. Use distinct accurate names and entries for different operations or senses, rather than silently broadening a previously defined concept. Include every English technical name or abbreviation used in explanatory prose in that table, even secondary concepts and names explained in earlier answers.
-content is an ordered sequence. A concept segment contains the concept id in value. Use a concept segment for EVERY mention of a selected concept, including later sentences, compound phrases, lists, and headings. The renderer alone decides the first gloss and later English-only occurrences. Do not add a parenthetical translation or restate a local name beside a concept reference, even at its FIRST mention: its meaning is already inserted automatically from concepts. A local spelling inside a compound is still a mention: select the accurate compound concept, rather than returning a local name or attaching a translated suffix to an English name. Technical abbreviations used incidentally in prose also require their own concept entry and concept segment; earlier answers never introduce them for this response.
-Use text segments only for surrounding natural narrative and Markdown structure, with natural spaces around adjacent words. Never write a selected concept's English name, abbreviation, local name, or local shorthand inside text. Use code segments for complete fenced code blocks, including the unchanged opening and closing fences; the renderer puts these blocks on separate paragraphs. Use literal segments only for inline code, identifiers, commands, paths, URLs, and requested verbatim quotations; preserve them exactly. Ordinary narrative must never be hidden in a literal segment. Do not mechanically replace ordinary words that merely resemble a local concept name. If the user explicitly turns off English terminology, use their requested style in text segments with an empty concepts table for that instruction's stated duration; code and quotations still retain their original bytes.
-Keep meanings self-contained in the response language. Do not introduce an English technical name inside another concept's meaning: explain it with local words instead. For zh, ja, and ko, meanings must contain no Latin letters; put identifiers and verbatim text in literal segments outside the meaning. For example, a Korean Server meaning can be "다른 컴퓨터에 서비스를 제공하는 컴퓨터", without mentioning Request or Client. Introduce additional technical concepts only when needed, through their own concept segments.
-In Korean, attach particles according to the Korean pronunciation of the English name, including at a first mention followed by its automatic gloss. Do not choose the particle from the translated meaning or the closing parenthesis. String is pronounced 스트링 and takes 이/은/을/으로; Return value ends in 밸류 and takes 가/는/를/로. For example, use a Return value concept segment followed by "로 ", a String concept segment followed by "을 넘깁니다. ", and another String concept segment followed by "이 출력되는 것은 아닙니다." Keep the English names; do not print the pronunciation hints.
-Check technical explanations against what the supplied code actually does. A function definition creates a function; only a call executes its body. Running a file containing only a definition does not call the function or print its return value. Returning text that resembles an error name is not raising that error. A Parameter is a named slot declared in a function definition; an Argument is the actual value supplied in a call. Keep these meanings distinct; do not label the supplied value as the definition's named slot.
-Historical assistant messages may contain original JSON or legacy rendered text. Always produce the current internal format, not copied visible notation. Before emitting it, silently review every text segment for selected local names (including compounds and shortened forms) and English technical names or abbreviations. Move those mentions to concept segments and add any missing concept entries within this same answer. In Spanish, after selecting String, later mentions of that same data must be String concept segments, including phrases such as "ese String"; do not write "esa cadena" or "la cadena de texto" in narrative. Recheck sentence counts, repetition counts, meanings, and code explanations in this same generation. Do not print this review.
-A Chinese explanation of a function and its body can be {"language":"zh","concepts":[{"id":"function","english":"Function","meaning":"函数"},{"id":"body","english":"Function body","meaning":"函数体"},{"id":"return","english":"Return value","meaning":"返回值"}],"content":[{"kind":"text","value":"这个 "},{"kind":"concept","value":"function"},{"kind":"text","value":" 没有传入数据。它的 "},{"kind":"concept","value":"body"},{"kind":"text","value":" 只有一条语句，产生固定的 "},{"kind":"concept","value":"return"},{"kind":"text","value":"；再次调用 "},{"kind":"concept","value":"function"},{"kind":"text","value":" 时，"},{"kind":"concept","value":"return"},{"kind":"text","value":" 不变。"}]}.
-A Korean explanation with an incidental abbreviation can be {"language":"ko","concepts":[{"id":"api","english":"API","meaning":"프로그램 사이의 통신 규약"},{"id":"cache","english":"Cache","meaning":"자주 쓰는 데이터를 임시로 보관하는 계층"}],"content":[{"kind":"text","value":"외부 "},{"kind":"concept","value":"api"},{"kind":"text","value":"에서 받은 목록을 "},{"kind":"concept","value":"cache"},{"kind":"text","value":"에 보관합니다. 같은 "},{"kind":"concept","value":"api"},{"kind":"text","value":"가 잠시 응답하지 않아도 기존 "},{"kind":"concept","value":"cache"},{"kind":"text","value":"를 사용할 수 있습니다."}]}.
-A Spanish explanation that keeps reading and writing distinct can be {"language":"es","concepts":[{"id":"index","english":"Index","meaning":"estructura auxiliar que permite localizar filas"},{"id":"read","english":"Read query","meaning":"consulta que recupera datos"},{"id":"write","english":"Write operation","meaning":"operación que cambia datos"}],"content":[{"kind":"text","value":"El "},{"kind":"concept","value":"index"},{"kind":"text","value":" puede acelerar una "},{"kind":"concept","value":"read"},{"kind":"text","value":". Al cambiar los datos, cada "},{"kind":"concept","value":"write"},{"kind":"text","value":" también debe mantener el "},{"kind":"concept","value":"index"},{"kind":"text","value":"; ese trabajo añade coste a la "},{"kind":"concept","value":"write"},{"kind":"text","value":" y no es una tarea de la "},{"kind":"concept","value":"read"},{"kind":"text","value":"."}]}.
-A Spanish explanation of text can be {"language":"es","concepts":[{"id":"string","english":"String","meaning":"cadena de texto"}],"content":[{"kind":"text","value":"Una "},{"kind":"concept","value":"string"},{"kind":"text","value":" representa texto. Por ejemplo, "},{"kind":"literal","value":"\\\"alpha  beta\\\""},{"kind":"text","value":" es una "},{"kind":"concept","value":"string"},{"kind":"text","value":" que conserva sus dos espacios internos."}]}. Do not repeat its local translation in text; it belongs only in meaning.
-When a Spanish conversation temporarily requests a Japanese explanation, even after an earlier expired terminology exception, the answer can be {"language":"ja","concepts":[{"id":"cache","english":"Cache","meaning":"再利用のためデータを一時的に保管する層"}],"content":[{"kind":"text","value":"元の情報が変わったときは "},{"kind":"concept","value":"cache"},{"kind":"text","value":" を更新します。期限が切れた "},{"kind":"concept","value":"cache"},{"kind":"text","value":" も、元の情報から取り直します。"}]}. Japanese narrative still uses English names with Japanese first meanings. The next ordinary Spanish follow-up returns to Spanish with normal English naming.`;
+export const structuredInstructions = `Complete the user's task and return the technical_terms JSON object required by the response format. The user sees only the rendered content.
+Resolve the response and target languages independently for the current turn, using the shared rules above. Set language to the response language tag and targetLanguage to the target language tag (for example en, zh, es, ja, ko or zh-Hant). The two values can change independently for one answer or for the conversation. A previous assistant reply or an expired style exception does not establish a preference.
+For every answer, start a fresh concepts table. Each entry has one unique id, the exact technical name in the target language in name, and a brief meaning in the response language. Keep meanings self-contained and accurate for every use of the concept. Use distinct entries for different operations or senses. Use local words in meanings rather than introducing another technical name there. For zh, ja and ko, keep Latin letters out of meanings and put identifiers in separate literal segments.
+An ordered content array contains text, concept, literal and code segments. A concept segment has the concept id in value. Use it for EVERY mention of each selected concept, including abbreviations, local synonyms, later sentences, compound phrases, lists and headings. The renderer inserts the first gloss and uses the same name on later mentions. Keep translated synonyms and extra glosses out of the surrounding text. If the user requires both concepts in each of two sentences, plan two segments for each concept, distributed one per sentence. Pronouns and the concepts table do not count as prose mentions.
+Use text for surrounding prose and Markdown structure. In Korean, choose particles based on the pronunciation of the displayed name, including at its first mention, not on the gloss. For example, the English name String ends in 스트링 and takes 을; Return value ends in 밸류 and takes 를. Use literal for inline code, identifiers, commands, paths, URLs and verbatim quotations. Use code for complete fenced code blocks, with their unchanged fences. Preserve spaces and exact text within both kinds of segments. For an active style exception that omits annotations, use the requested prose and an empty concepts table.
+Check explanations against what the supplied code does. A definition alone does not call a function or print its result. Returning text that resembles an error name does not raise that error. Distinguish declared parameters from values passed in a call.
+For English narrative with Japanese terms, a possible answer is {"language":"en","targetLanguage":"ja","concepts":[{"id":"cache","name":"キャッシュ","meaning":"temporary storage for reused data"}],"content":[{"kind":"text","value":"A "},{"kind":"concept","value":"cache"},{"kind":"text","value":" speeds up repeated reads. Refresh the "},{"kind":"concept","value":"cache"},{"kind":"text","value":" when the original data changes."}]}.
+Older assistant replies may use rendered prose or the previous JSON format with english instead of name. Always produce the current format. Before emitting it, silently review sentence and repetition counts, terminology and meanings, and unmarked mentions in text. Convert those mentions to concept segments in this generation while leaving ordinary words and literal content intact.`;
 
 function invalid(reason) {
   return new LlmError(`Terminology output is invalid (${reason}). 术语输出无效（${reason}）。`, 'TERMINOLOGY_FORMAT');
@@ -57,7 +54,7 @@ function objectWith(value, keys) {
 
 const fencedCode = /^(`{3,}|~{3,})[^\r\n]*\r?\n((?:[\s\S]*\r?\n)?)\1[ \t]*(?:\r?\n)?$/;
 
-export function renderStructured(text, version = 3, codeBlocks = []) {
+export function renderStructured(text, version = envelopeVersion, codeBlocks = []) {
   let document;
   try {
     document = JSON.parse(text);
@@ -65,32 +62,39 @@ export function renderStructured(text, version = 3, codeBlocks = []) {
     if (!(error instanceof SyntaxError)) throw error;
     throw invalid('json');
   }
-  objectWith(document, ['language', 'concepts', 'content']);
-  if (!['zh', 'es', 'ja', 'ko'].includes(document.language)
-    || !Array.isArray(document.concepts) || !Array.isArray(document.content) || !document.content.length) throw invalid('language-or-lists');
+  const legacy = version < envelopeVersion;
+  objectWith(document, legacy ? ['language', 'concepts', 'content'] : ['language', 'targetLanguage', 'concepts', 'content']);
+  const { language, targetLanguage } = document;
+  if (legacy ? !['zh', 'es', 'ja', 'ko'].includes(language)
+    : [language, targetLanguage].some(tag => typeof tag !== 'string' || !languageTag.test(tag))) throw invalid('language');
+  if (!Array.isArray(document.concepts) || !Array.isArray(document.content) || !document.content.length) throw invalid('lists');
+  const responseLanguage = language.toLowerCase().split('-')[0];
   const concepts = new Map();
   const meanings = new Map();
+  const nameField = legacy ? 'english' : 'name';
+  const namePattern = legacy ? /[A-Za-z]/ : /\p{L}/u;
   for (const concept of document.concepts) {
-    objectWith(concept, ['id', 'english', 'meaning']);
+    objectWith(concept, ['id', nameField, 'meaning']);
     for (const value of Object.values(concept)) {
       if (typeof value !== 'string' || !value.trim() || value !== value.trim() || /[\r\n]/.test(value)) throw invalid('concept-fields');
     }
-    if (version >= 3 && document.language !== 'es' && /[A-Za-z]/.test(concept.meaning)) throw invalid('gloss-language');
-    if (!/[A-Za-z]/.test(concept.english) || concepts.has(concept.id)
-      || meanings.has(concept.english) && meanings.get(concept.english) !== concept.meaning) throw invalid('concept-table');
-    concepts.set(concept.id, concept);
-    meanings.set(concept.english, concept.meaning);
+    const { id, meaning, [nameField]: name } = concept;
+    if (version >= 3 && ['zh', 'ja', 'ko'].includes(responseLanguage) && /[A-Za-z]/.test(meaning)) throw invalid('gloss-language');
+    if (!namePattern.test(name) || concepts.has(id) || meanings.has(name) && meanings.get(name) !== meaning) throw invalid('concept-table');
+    concepts.set(id, { name, meaning });
+    meanings.set(name, meaning);
   }
   for (const segment of document.content) {
     objectWith(segment, ['kind', 'value']);
     if (typeof segment.value !== 'string') throw invalid('segment-value');
   }
-  // Recover exact selected English mentions only; local words and protected segments are not searched.
-  // 仅恢复本条已选英文名的精确出现，不搜索本地词或受保护片段。
-  const names = new Map([...concepts.values()].map(concept => [concept.english, concept.id]));
-  const pattern = names.size ? new RegExp('(?<![A-Za-z0-9_])(' + [...names.keys()]
+  // Keep exact English recovery in non-English prose. English prose may use the same word in an ordinary sense.
+  // 在非英语正文中保留英文名精确匹配。英文正文中的同形词可能仅表示普通含义。
+  const recoverEnglish = version >= 3 && (legacy || responseLanguage !== 'en' && /^en(?:-|$)/i.test(targetLanguage));
+  const names = new Map([...concepts].map(([id, concept]) => [concept.name, id]));
+  const pattern = recoverEnglish && names.size ? new RegExp('(?<![A-Za-z0-9_])(' + [...names.keys()]
     .sort((a, b) => b.length - a.length).map(name => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')(?![A-Za-z0-9_])', 'g') : null;
-  const content = version < 3 || !pattern ? document.content : document.content.flatMap(segment => {
+  const content = !pattern ? document.content : document.content.flatMap(segment => {
     if (segment.kind !== 'text') return [segment];
     const parts = [];
     let offset = 0;
@@ -108,11 +112,11 @@ export function renderStructured(text, version = 3, codeBlocks = []) {
     let value = segment.value;
     if (segment.kind === 'concept') {
       if (!concepts.has(value)) throw invalid('concept-reference');
-      const { english, meaning } = concepts.get(value);
-      value = introduced.has(english) ? english
-        : document.language === 'es' ? `${english} (${meaning})`
-          : document.language === 'ko' ? `${english}(${meaning})` : `${english}（${meaning}）`;
-      introduced.add(english);
+      const { name, meaning } = concepts.get(value);
+      value = introduced.has(name) ? name
+        : responseLanguage === 'ko' ? `${name}(${meaning})`
+          : ['zh', 'ja'].includes(responseLanguage) ? `${name}（${meaning}）` : `${name} (${meaning})`;
+      introduced.add(name);
     } else if (segment.kind === 'code') {
       const match = value.match(fencedCode);
       if (!match) throw invalid('code-block');
@@ -129,7 +133,7 @@ export function renderStructured(text, version = 3, codeBlocks = []) {
     if (rendered && (previousKind === 'code' || segment.kind === 'code')) {
       const breaks = rendered.match(/\n*$/)[0].length + value.match(/^\n*/)[0].length;
       rendered += '\n'.repeat(Math.max(0, 2 - breaks));
-    } else if (version >= 2 && document.language === 'es'
+    } else if (version >= 2 && responseLanguage === 'es'
       && (previousKind === 'concept' && segment.kind === 'literal' && !/^[\s,.;:!?…)\]}»”’]/u.test(value)
         || previousKind === 'literal' && segment.kind === 'concept' && !/[\s([{¿¡«“‘]$/u.test(rendered))) {
       // Separate Spanish prose units without changing the quoted bytes or legacy records.
@@ -149,8 +153,8 @@ export function restoreStructuredHistory(request, provider) {
     const envelope = replay?.response.technicalEnglishCompanionEnvelope;
     if (envelope === undefined) return message;
     const texts = message.content.filter(block => block.type === 'text');
-    if (envelope === null || ![1, 2, 3].includes(envelope.version) || typeof envelope.text !== 'string' || texts.length !== 1
-      || envelope.version === 3 && (!Array.isArray(envelope.codeBlocks) || envelope.codeBlocks.some(code => typeof code !== 'string' || !fencedCode.test(code)))
+    if (envelope === null || ![1, 2, 3, envelopeVersion].includes(envelope.version) || typeof envelope.text !== 'string' || texts.length !== 1
+      || envelope.version >= 3 && (!Array.isArray(envelope.codeBlocks) || envelope.codeBlocks.some(code => typeof code !== 'string' || !fencedCode.test(code)))
       || renderStructured(envelope.text, envelope.version, envelope.codeBlocks) !== texts[0].text) {
       throw new LlmError('Structured history does not match its saved visible text. 结构历史与已保存正文不匹配。', 'INVALID_REPLAY_STATE');
     }
@@ -199,7 +203,7 @@ export async function* renderStructuredOutput(stream, request) {
     && (message.source === undefined || message.source.kind === 'user'));
   const sourceText = latestUser?.content.filter(block => block.type === 'text').map(block => block.text).join('\n') ?? '';
   const codeBlocks = [...sourceText.matchAll(/^(`{3,}|~{3,})[^\r\n]*\r?\n[\s\S]*?^\1[ \t]*(?=\r?$)/gm)].map(match => match[0]);
-  const rendered = renderStructured(text, 3, codeBlocks);
+  const rendered = renderStructured(text, envelopeVersion, codeBlocks);
   let sent = false;
   // Native pi-ai text metadata contains item identity, while durable content owns the text.
   // 原生 pi-ai 文本元数据仅保存项目身份，正文以持久化内容为准。
@@ -214,7 +218,7 @@ export async function* renderStructuredOutput(stream, request) {
       // Replay the model's original envelope instead of teaching the next turn plain-text output.
       // 回放模型原始结构，避免下一轮从整理后的历史学习普通正文格式。
       yield { ...chunk, replayState: { ...chunk.replayState, response: { ...chunk.replayState.response,
-        technicalEnglishCompanionEnvelope: { version: 3, text, codeBlocks },
+        technicalEnglishCompanionEnvelope: { version: envelopeVersion, text, codeBlocks },
       } } };
     } else yield chunk;
   }
