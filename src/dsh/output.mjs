@@ -58,7 +58,7 @@ export function renderReferences(text, names = new Map(), literals = new Set(), 
     }
     const close = text.indexOf('}}', index + 5);
     if (close === -1) {
-      throw new LlmError('Terminology output: unclosed concept reference. 术语输出：概念引用未闭合。', 'TERMINOLOGY_REFERENCE_UNCLOSED');
+      throw new LlmError('Terminology output: unclosed concept reference. 专业语言输出：概念引用未闭合。', 'TERMINOLOGY_REFERENCE_UNCLOSED');
     }
     const reference = text.slice(index, close + 2);
     if (literals.has(reference)) {
@@ -70,16 +70,16 @@ export function renderReferences(text, names = new Map(), literals = new Set(), 
     const [name, meaning] = parts;
     if (parts.length > 2 || !/\p{L}/u.test(name) || name !== name.trim() || /[{}\r\n]/.test(name)
       || meaning !== undefined && (!meaning.trim() || /[{}\r\n]/.test(meaning))) {
-      throw new LlmError('Terminology output: invalid concept reference. 术语输出：概念引用格式无效。', 'TERMINOLOGY_REFERENCE_INVALID');
+      throw new LlmError('Terminology output: invalid concept reference. 专业语言输出：概念引用格式无效。', 'TERMINOLOGY_REFERENCE_INVALID');
     }
     if (names.has(name)) {
       rendered += name;
     } else {
       if (meaning === undefined) {
-        throw new LlmError('Terminology output: the first reference needs a local meaning. 术语输出：首次引用缺少本地释义。', 'TERMINOLOGY_GLOSS_MISSING');
+        throw new LlmError('Terminology output: the first reference needs a local meaning. 专业语言输出：首次引用缺少本地释义。', 'TERMINOLOGY_GLOSS_MISSING');
       }
       // An established 함수 can start another term's Chinese gloss. Use the spelling in the question there.
-      // 已标注的「함수」可能出现在另一术语的中文释义开头，此处沿用提问中的中文写法。
+      // 已标注的「함수」可能出现在另一概念的中文释义开头，此处沿用提问中的中文写法。
       const gloss = chineseFunctionName && names.has('함수') && /\p{Script=Hangul}/u.test(name)
         ? meaning.replace(/^함수(?=\p{Script=Han})/u, chineseFunctionName) : meaning;
       names.set(name, gloss);
@@ -90,7 +90,7 @@ export function renderReferences(text, names = new Map(), literals = new Set(), 
     index = close + 2;
     if (!/\p{Script=Hangul}/u.test(names.get(name))) continue;
     // Choose the particle at the reference boundary from the spoken name, independent of the gloss ending.
-    // 按术语本身的读音选择紧接标记的韩语助词，释义的末音不参与判断。
+    // 按专业名称本身的读音选择紧接标记的韩语助词，释义的末音不参与判断。
     const foldedName = name.toLowerCase();
     if ((foldedName === 'function' || foldedName === 'función') && text[index] === '는') {
       rendered += '은';
@@ -148,7 +148,7 @@ export async function* renderOutput(stream, request, chineseFunctionName) {
   // DeepSeek 回放仅对推理块签名；不改写未经核实的回放格式。
   if (changed && finish?.replayState && (finish.replayState.response.kind !== 'deepseek-messages'
     || finish.replayState.response.version !== 1)) {
-    throw new LlmError('Terminology output: unsupported replay format. 术语输出：不支持此回放格式。', 'TERMINOLOGY_REPLAY_UNSUPPORTED');
+    throw new LlmError('Terminology output: unsupported replay format. 专业语言输出：不支持此回放格式。', 'TERMINOLOGY_REPLAY_UNSUPPORTED');
   }
   const sent = new Set();
   for (const chunk of chunks) {

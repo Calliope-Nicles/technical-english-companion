@@ -1,192 +1,159 @@
 <img src="assets/pitaya-icon.png" alt="像素小火龙果图标" width="80" height="80">
 
-**Multilingual Terminology Companion**
+# 专业语言伴学 · Multilingual Terminology Companion
 
 [中文](#中文) · [English](#english) · [Español](#español) · [日本語](#日本語) · [한국어](#한국어)
 
-# 中文
+## 中文
 
-**多语言术语伴学 · Mac v4.0.0**
+在 Mac 上用 Codex 或 DeepSeek Harness（DSH）写代码时，你可以用熟悉的语言读解释，用另一种语言学习专业名称。默认跟随对话语言回答，用英语标注。正文和专业名称所用的语言可以分别指定。
 
-[下载 v4.0.0](https://github.com/Calliope-Nicles/technical-english-companion/releases/tag/v4.0.0)
+### 试一句
 
-**Multilingual Terminology Companion** 帮助你在用 Codex 或 DeepSeek Harness（DSH）做项目时学习软件开发术语。v4 可以分别指定正文和术语的语言。默认用对话语言解释，以英语写术语名称。
+> 本对话用中文回答，专业语言用日语。请解释缓存为什么能减少重复读取。
 
-## 使用方式
+回答第一次提到缓存时可以写作「キャッシュ（临时保存可复用数据的区域）」，同一条回答再提到时只写「キャッシュ」。下一条回答会重新给出释义。也可以说「这次专业语言改用韩语」，下一轮就会恢复日语。代码、命令和原样引用保留原文。
 
-> 本对话用中文回答，专业术语用日语。请解释缓存如何减少重复读取。
+### 安装到 Codex
 
-第一次提到时会看到 `キャッシュ（临时保存可复用数据的区域）`，同一回答后面再提到时使用 `キャッシュ`。下一条回答会重新给出首次释义。代码、命令和要求原样引用的文字保留原文。
+1. 下载并解压 [Codex 安装包](https://github.com/Calliope-Nicles/technical-english-companion/releases/download/v4.0.1/technical-english-companion-4.0.1.zip)。在 Codex 的插件页面添加本地插件市场，选择含有 `.agents/plugins/marketplace.json` 的解压目录。
+2. 从 **Multilingual Terminology Companion** 安装或更新 `technical-english-companion`，确认版本为 `4.0.1`。如果装过旧版，只启用一个来源。
+3. 在「设置 → 钩子」审阅并信任 `UserPromptSubmit` 和 `SessionStart`。两项都运行包内的 `src/codex/settings.sh context`，分别在发送消息和压缩对话时读取语言设置。
 
-「仅本次用西班牙语解释」只在这条回答中切换正文和释义。「这次专业术语改用韩语」只在当次切换术语名称。下一条普通追问恢复本对话的设置，新对话使用默认设置。
+### macOS 菜单栏语言
 
-## 在 Codex 中安装或升级
-
-1. 下载并解压 `technical-english-companion-4.0.0.zip`。在 Codex 的插件页面添加本地插件市场，选择解压后包含 `.agents/plugins/marketplace.json` 的目录。
-2. 从 **Multilingual Terminology Companion** 安装或更新 `technical-english-companion`，确认版本为 `4.0.0`。如果旧来源也安装了同一插件，只启用其中一份。
-3. 在钩子设置中审阅并信任 `UserPromptSubmit` 和 `SessionStart`。它们运行插件内的 `src/codex/settings.sh context`，分别在发送消息和对话压缩后读取设置。新开对话后即可使用。
-
-### Mac 菜单栏「语言」
-
-在装有 Python 3 和 Swift 6 工具链的 macOS 14 或更新系统上，可在解压后的 Codex 目录中构建并打开小工具。
+在装有 Python 3 和 Swift 6 工具链的 macOS 14 或更高版本上，可从解压目录构建菜单栏小工具。升级时先退出旧的小火龙果，再打开新版。
 
 ```sh
 python3 scripts/build_codex_menu_app.py --output-dir dist/codex-menu
-open "dist/codex-menu/术语设置.app"
+open "dist/codex-menu/专业语言设置.app"
 ```
 
-单击屏幕顶部的「语言」可启停术语标注、选择正文语言和术语语言。设置在下次发送消息时生效，对话中给出的语言要求优先。也可以从 Codex 的项目操作「语言」打开同一窗口，或在解压目录执行 `/bin/sh src/codex/settings.sh window`。
+点菜单栏的小火龙果打开「专业语言设置」。「专业语言标注」控制开关，「正文语言」决定正文和释义的语言，「专业语言」决定专业名称用哪种语言。点面板外即可收起，设置在下次发送消息时生效。macOS 26 配合 Xcode 26 或更新的工具链时，面板使用系统液态玻璃外观。
 
-## 在 DSH 中安装或升级
+### 安装到 DSH
 
-下载 `dsh-plugin-technical-english-companion-4.0.0.tgz`，保留压缩包。若应用位于 `/Applications`，在终端执行以下命令，并将安装包路径换成实际下载位置。
+下载 [DSH 安装包](https://github.com/Calliope-Nicles/technical-english-companion/releases/download/v4.0.1/dsh-plugin-technical-english-companion-4.0.1.tgz)，保留 `.tgz` 格式。支持 Mac 版 DSH `0.2.2-rc.1`、`0.2.2-rc.3` 和 `0.2.2-rc.5`。退出 DSH，在安装包所在目录运行以下命令，再打开应用。
 
 ```sh
 companion_dsh="/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"
-"$companion_dsh" plugin --profile desktop add "/absolute/path/to/dsh-plugin-technical-english-companion-4.0.0.tgz" --offline --ignore-scripts
+"$companion_dsh" plugin --profile desktop add "$PWD/dsh-plugin-technical-english-companion-4.0.1.tgz" --offline --ignore-scripts
 ```
 
-完全退出并重开 DSH，确认插件版本为 `4.0.0`，默认组件 `technical-english-companion` 已启用。在新对话中继续用已有模型即可。安装包声明支持 macOS 的 DSH `0.2.2-rc.1` 和 `0.2.2-rc.3`。已配置专用入口的用户可继续使用 `cordis.responses.patch.yml`，每次启用一个入口。
+在插件页面确认版本为 `4.0.1`、默认组件 `technical-english-companion` 已启用，然后新开对话试用上面的例子。需要停用时，在对应应用的插件页面关闭即可。
 
-发行附件中的 `SHA256SUMS` 给出了两个安装包的 SHA-256（用于核对下载文件的摘要）。在同一目录保存三个附件后，可执行 `shasum -a 256 -c SHA256SUMS`。
+[下载校验清单](https://github.com/Calliope-Nicles/technical-english-companion/releases/download/v4.0.1/SHA256SUMS) · [MIT 许可证](https://github.com/Calliope-Nicles/technical-english-companion/blob/v4.0.1/LICENSE) · [GitHub Release · v4.0.1](https://github.com/Calliope-Nicles/technical-english-companion/releases/tag/v4.0.1)
 
-## 本版实测范围
+## English
 
-- Codex 的语言规则基线 `4.0.0-local.1` 完整问答通过 45/45。带设置窗口的候选另以真实回答验证了西班牙语正文和日语术语，菜单栏入口经本机两次点击确认。
-- Mac DSH 默认入口沿用 `4.0.0-local.28` 的运行代码。原 Flash／High 在同一对话中的英语正文、中文术语定向复测通过 2/2。上一候选 `local.27` 完整问答通过 43/45。本次发布复用已有结果，`local.28` 的完整 45 条未执行。
+Learn software development vocabulary while working in Codex or DeepSeek Harness (DSH) on your Mac. Choose one language for explanations and another for technical names. By default, explanations follow the conversation and names appear in English.
 
-许可证为 MIT。
+### Try it
 
+> For this conversation, answer in English and use Japanese for technical terms. How does a cache reduce repeated reads?
 
----
+The first mention might read “キャッシュ (temporary storage for data you can reuse).” Later mentions in the same answer use “キャッシュ” alone. Each new answer gives a fresh definition. Say “For this answer only, use Korean for technical terms” to switch for one reply. Your next reply returns to Japanese. Code, commands, paths, and verbatim quotations keep their original spelling.
 
-# English
+### Install in Codex
 
-**[Multilingual Terminology Companion · English guide](docs/guide-en.md)**
+1. Download and extract the [Codex ZIP](https://github.com/Calliope-Nicles/technical-english-companion/releases/download/v4.0.1/technical-english-companion-4.0.1.zip). In the Codex plugins view, add the extracted folder containing `.agents/plugins/marketplace.json` as a local marketplace.
+2. Install or update `technical-english-companion` from **Multilingual Terminology Companion**. Check that version `4.0.1` is enabled. If upgrading, keep one source for the plugin enabled.
+3. In **Settings → Hooks**, review and trust `UserPromptSubmit` and `SessionStart`. Both run the bundled `src/codex/settings.sh context` to load your choices when you send a message or when Codex compacts a conversation.
 
-Learn software development terms while working in Codex or DeepSeek Harness (DSH). Version 4.0.0 is available for both tools on macOS.
+### Use the Mac menu bar
 
-## Choose your languages
-
-By default, the explanation and glosses follow your conversation, and the selected technical names are in English. You can set either language independently.
-
-> For this conversation, answer in English and use Japanese for technical terms. Explain how a cache works.
-
-The first mention in an answer can be `キャッシュ (temporary storage for reused data)`. Further mentions use `キャッシュ`. The first mention in the next answer includes a gloss again. Code, commands, paths, and verbatim quotations retain their original text and spaces.
-
-> For this answer only, use Spanish technical terms.
-
-The narrative stays in English. The next ordinary answer uses Japanese terms again. A new conversation starts with the defaults.
-
-## Install on macOS
-
-Download the ZIP for Codex or the .tgz for DSH. [v4.0.0 downloads](https://github.com/Calliope-Nicles/technical-english-companion/releases/tag/v4.0.0)
-
-### Codex
-
-1. Extract `technical-english-companion-4.0.0.zip`.
-2. Add the extracted folder as a local marketplace in the plugins view. Install `technical-english-companion` from **Multilingual Terminology Companion**, keeping only one source for this plugin enabled.
-3. Review and trust `UserPromptSubmit` and `SessionStart`. Both run `src/codex/settings.sh context` to load your preferences. Open a new conversation.
-
-To use the macOS menu bar control, run these commands in the extracted ZIP directory on macOS 14 or later with Python 3 and Swift 6. Click **语言** to choose the two languages or turn annotations on or off.
+On macOS 14 or later with Python 3 and Swift 6, run these commands in the extracted folder. If the previous menu helper is open, quit it before starting the new one.
 
 ```sh
 python3 scripts/build_codex_menu_app.py --output-dir dist/codex-menu
-open "dist/codex-menu/术语设置.app"
+open "dist/codex-menu/专业语言设置.app"
 ```
 
-### DSH
+Click the dragon fruit in the menu bar. **专业语言标注** turns annotations on or off, **正文语言** selects the language of explanations and definitions, and **专业语言** selects the language of technical names. Click outside to dismiss the panel. Codex reads your choices when you send your next message.
 
-The package allows DSH `0.2.2-rc.1` and `0.2.2-rc.3` on macOS. Keep the `.tgz` archive intact. For the desktop app, substitute the path to your download and run this command. Quit and reopen DSH.
+### Install in DSH
+
+Download the [DSH package](https://github.com/Calliope-Nicles/technical-english-companion/releases/download/v4.0.1/dsh-plugin-technical-english-companion-4.0.1.tgz) and keep the `.tgz` intact. Supported Mac versions of DSH are `0.2.2-rc.1`, `0.2.2-rc.3`, and `0.2.2-rc.5`. Quit DSH, run the following from the folder containing the download, then reopen the app.
 
 ```sh
 companion_dsh="/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"
-"$companion_dsh" plugin --profile desktop add "/absolute/path/to/dsh-plugin-technical-english-companion-4.0.0.tgz" --offline --ignore-scripts
+"$companion_dsh" plugin --profile desktop add "$PWD/dsh-plugin-technical-english-companion-4.0.1.tgz" --offline --ignore-scripts
 ```
 
-For an isolated command-line profile, use a fresh directory and substitute the path to your download.
+Confirm that version `4.0.1` and the default `technical-english-companion` component are enabled. Start a new chat with your usual model and try the example above. To turn the plugin off, disable it in the host application's plugins view.
+
+<details>
+<summary>Use an isolated DSH command-line profile</summary>
+
+Choose a fresh folder for the profile and run these commands from the folder containing the download.
 
 ```sh
 export DSH_HOME="/absolute/path/to/isolated-dsh"
 companion_dsh="/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"
-"$companion_dsh" plugin --profile headless add "/absolute/path/to/dsh-plugin-technical-english-companion-4.0.0.tgz" --offline --ignore-scripts
+"$companion_dsh" plugin --profile headless add "$PWD/dsh-plugin-technical-english-companion-4.0.1.tgz" --offline --ignore-scripts
 "$companion_dsh" plugin --profile headless list --depth 0
 ```
 
-Use the default `technical-english-companion` component with your configured model. For the optional `technical-english-companion-responses` component, use the packaged `cordis.responses.patch.yml` and a test overlay specifying an existing compatible service and saved credential reference. Pass both overlays with `--patch` before the prompt on every `headless` call. Use the same `--session-id` for follow-ups.
+For the optional `technical-english-companion-responses` component, use the packaged `cordis.responses.patch.yml` and a second overlay naming an existing compatible service and saved credential reference. Pass both overlays with `--patch` before the prompt on each `headless` call. Reuse the same `--session-id` for follow-ups. To remove the package from the test profile, run `"$companion_dsh" plugin --profile headless remove dsh-plugin-technical-english-companion`.
 
-## Disable or remove
+</details>
 
-Use the plugin controls in Codex. To remove the DSH package from the test profile, run the following command in the same terminal and check a new conversation.
+[Release checksums](https://github.com/Calliope-Nicles/technical-english-companion/releases/download/v4.0.1/SHA256SUMS) · [MIT license](LICENSE) · [English guide to Multilingual Terminology Companion](docs/guide-en.md)
 
-```sh
-"$companion_dsh" plugin --profile headless remove dsh-plugin-technical-english-companion
-```
+## Español
 
-License [MIT](LICENSE).
+Aprende vocabulario de desarrollo de software mientras trabajas con Codex o DeepSeek Harness (DSH) en tu Mac. Puedes leer las explicaciones en un idioma y los nombres técnicos en otro. Por defecto, las explicaciones siguen el idioma de la conversación y los nombres aparecen en inglés.
 
+### Pruébalo
 
----
+> Durante esta conversación, responde en español y usa el japonés para los términos técnicos. ¿Cómo evita la caché que se repitan las lecturas?
 
-# Español
+La primera mención puede ser «キャッシュ (almacén temporal de datos reutilizables)». En el resto de esa respuesta verás «キャッシュ» sin repetir la definición. Cada respuesta nueva vuelve a explicar el nombre la primera vez que aparece. Si pides «Solo en esta respuesta, usa el coreano para los términos técnicos», la siguiente respuesta volverá al japonés. El código, los comandos, las rutas y las citas literales conservan su forma original.
 
-**[Multilingual Terminology Companion · Guía en español](docs/guide-es.md)**
+### Instalar en Codex
 
-Esta extensión ayuda a aprender términos de desarrollo de software mientras usas Codex o DeepSeek Harness (DSH). La versión 4.0.0 está disponible para ambas herramientas en macOS.
+1. Descarga y descomprime el [ZIP para Codex](https://github.com/Calliope-Nicles/technical-english-companion/releases/download/v4.0.1/technical-english-companion-4.0.1.zip). En la sección de complementos, añade como catálogo local la carpeta que contiene `.agents/plugins/marketplace.json`.
+2. Desde **Multilingual Terminology Companion**, instala o actualiza `technical-english-companion`. Comprueba que esté activa la versión `4.0.1`. Si ya tenías el complemento, deja habilitado un solo origen.
+3. En los ajustes de hooks, revisa y autoriza `UserPromptSubmit` y `SessionStart`. Ambos ejecutan `src/codex/settings.sh context` al enviar un mensaje o al compactar la conversación.
 
-Si vienes del identificador anterior `technical-terms-en-zh` o `dsh-plugin-technical-terms-en-zh`, desactívalo antes de activar `technical-english-companion` o `dsh-plugin-technical-english-companion`. Mantén una sola copia habilitada. Puedes conservar tu instalación habitual y seguir el procedimiento siguiente en un entorno independiente.
+### Usar la barra de menús del Mac
 
-## Descargas para macOS
-
-Descarga el ZIP para Codex o el archivo .tgz para DSH. [Descargas de v4.0.0](https://github.com/Calliope-Nicles/technical-english-companion/releases/tag/v4.0.0)
-
-## Cómo funciona
-
-Por defecto, la explicación y las definiciones siguen el idioma de la conversación y los términos técnicos se escriben en inglés. Puedes elegir ambos idiomas por separado. Por ejemplo, con narración en español y términos en japonés, la primera mención puede ser `キャッシュ (almacén temporal de datos)`. El resto de las menciones de esa respuesta usan `キャッシュ`. La primera mención de la siguiente respuesta vuelve a incluir la definición.
-
-Usa «en esta conversación» para mantener una elección y «solo en esta respuesta» para cambiar temporalmente cualquiera de los dos idiomas. Después de un cambio temporal, vuelve la elección de la conversación o el valor predeterminado. Una conversación nueva empieza con los valores predeterminados. El código, los comandos, las rutas y las citas literales se conservan tal como están.
-
-## Instalar en Codex para Mac
-
-1. Obtén y descomprime el ZIP común `technical-english-companion-4.0.0.zip`. El archivo `.tgz` está destinado únicamente a DSH.
-2. En el apartado de complementos de Codex, añade un mercado de complementos usando la ruta absoluta de la carpeta descomprimida. Debe contener `.codex-plugin/plugin.json` y `.agents/plugins/marketplace.json`.
-3. Busca el origen `Multilingual Terminology Companion` e instala `technical-english-companion`. Comprueba la versión `4.0.0` y que esté habilitado. Mantén habilitado un solo origen de este complemento.
-4. En la configuración de hooks, revisa y autoriza `UserPromptSubmit` y `SessionStart`. Ambos ejecutan `src/codex/settings.sh context` para cargar tus preferencias.
-5. Abre una conversación nueva para comprobar el resultado.
-
-Para usar el menú **语言**, ejecuta estos comandos desde la carpeta descomprimida en macOS 14 o posterior con Python 3 y Swift 6. El menú permite elegir ambos idiomas y activar o desactivar las anotaciones.
+En macOS 14 o posterior con Python 3 y Swift 6, ejecuta estos comandos desde la carpeta descomprimida. Si la utilidad anterior sigue abierta, ciérrala primero.
 
 ```sh
 python3 scripts/build_codex_menu_app.py --output-dir dist/codex-menu
-open "dist/codex-menu/术语设置.app"
+open "dist/codex-menu/专业语言设置.app"
 ```
 
-Documentación oficial de Codex: [empaquetado e instalación local](https://developers.openai.com/plugins/build/plugins) y [revisión de hooks](https://learn.chatgpt.com/docs/hooks).
+Haz clic en la pitaya de la barra de menús. **专业语言标注** activa o desactiva las anotaciones, **正文语言** elige el idioma de las explicaciones y definiciones, y **专业语言** elige el de los nombres técnicos. Haz clic fuera para cerrar el panel. Codex aplicará los cambios al enviar el siguiente mensaje.
 
-## Instalar en DSH para Mac
+### Instalar en DSH
 
-El paquete admite la instalación en DSH `0.2.2-rc.1` y `0.2.2-rc.3` en macOS. Usa el archivo `.tgz` sin descomprimirlo; la instalación por enlace a una carpeta puede no resolver la interfaz del anfitrión.
-
-Para la aplicación de escritorio, sustituye la ruta por la de tu descarga, ejecuta el comando y reinicia DSH.
+Descarga el [paquete para DSH](https://github.com/Calliope-Nicles/technical-english-companion/releases/download/v4.0.1/dsh-plugin-technical-english-companion-4.0.1.tgz) y conserva el archivo `.tgz` sin descomprimir. Las versiones compatibles de DSH para Mac son `0.2.2-rc.1`, `0.2.2-rc.3` y `0.2.2-rc.5`. Cierra DSH, ejecuta lo siguiente en la carpeta de la descarga y vuelve a abrir la aplicación.
 
 ```sh
 companion_dsh="/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"
-"$companion_dsh" plugin --profile desktop add "/absolute/path/to/dsh-plugin-technical-english-companion-4.0.0.tgz" --offline --ignore-scripts
+"$companion_dsh" plugin --profile desktop add "$PWD/dsh-plugin-technical-english-companion-4.0.1.tgz" --offline --ignore-scripts
 ```
+
+Comprueba que la versión sea `4.0.1` y que el componente predeterminado `technical-english-companion` esté activo. Abre una conversación con tu modelo habitual y prueba el ejemplo anterior. Puedes desactivar el complemento desde la aplicación donde lo instalaste.
+
+<details>
+<summary>Usar un perfil aislado de DSH desde el terminal</summary>
 
 Para un perfil de terminal independiente, sigue estos pasos.
 
-1. Guarda `dsh-plugin-technical-english-companion-4.0.0.tgz` sin descomprimir.
+1. Guarda `dsh-plugin-technical-english-companion-4.0.1.tgz` sin descomprimir.
 2. En Terminal, sustituye la ruta de `DSH_HOME` por una carpeta de prueba independiente y la ruta del archivo por la de tu descarga.
 
 ```sh
 export DSH_HOME="/absolute/path/to/isolated-dsh"
 companion_dsh="/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"
-"$companion_dsh" plugin --profile headless add "/absolute/path/to/dsh-plugin-technical-english-companion-4.0.0.tgz" --offline --ignore-scripts
+"$companion_dsh" plugin --profile headless add "/absolute/path/to/dsh-plugin-technical-english-companion-4.0.1.tgz" --offline --ignore-scripts
 "$companion_dsh" plugin --profile headless list --depth 0
 ```
 
-3. Comprueba que la lista incluya `dsh-plugin-technical-english-companion` y la versión `4.0.0`. Instalar el paquete no activa por sí solo la entrada dedicada.
+3. Comprueba que la lista incluya `dsh-plugin-technical-english-companion` y la versión `4.0.1`. Instalar el paquete no activa por sí solo la entrada dedicada.
 
 Para usar la entrada predeterminada, conserva el modelo que ya tengas configurado, comprueba que el componente `technical-english-companion` esté en ejecución y abre una conversación nueva. Los pasos 4–7 son para la entrada dedicada.
 4. Necesitas una conexión existente compatible con Responses API (interfaz de solicitudes y respuestas estructuradas) y una Credential reference (nombre de una credencial ya guardada por DSH). El inicio de sesión de la aplicación no garantiza estos requisitos. Sin una conexión y una referencia compatibles, esta entrada no puede utilizarse; no necesitas abrir otra cuenta.
@@ -229,90 +196,64 @@ companion_session="session-REPLACE_WITH_THE_RETURNED_ID"
 
 La entrada dedicada es `technical-english-companion-responses`; su configuración desactiva la entrada predeterminada. Este procedimiento verifica el uso por terminal, y no equivale a una prueba completa de la interfaz de escritorio.
 
-## Probar el uso
+</details>
 
-> En esta conversación, responde en español y usa el japonés para los términos técnicos. Explica cómo funciona la caché y cuándo se actualiza.
+[Sumas de verificación](https://github.com/Calliope-Nicles/technical-english-companion/releases/download/v4.0.1/SHA256SUMS) · [Licencia MIT](LICENSE) · [Guía en español de Multilingual Terminology Companion](docs/guide-es.md)
 
-Comprueba que la narración y las definiciones estén en español, que los términos elegidos estén en japonés y que cada término conserve el mismo nombre en el resto de la respuesta. Puedes cambiar temporalmente el idioma de los términos:
+## 日本語
 
-> Solo en esta respuesta, usa términos en inglés. Da un ejemplo de cuándo actualizar la caché.
+Mac の Codex や DeepSeek Harness（DSH）で開発を進めながら、ソフトウェアの専門用語を学べます。説明を読む言語と、用語を表記する言語は別々に選べます。初期設定では説明に会話の言語を使い、用語を英語で表記します。
 
-La siguiente pregunta normal vuelve a usar términos en japonés. En cada respuesta, la primera mención incluye una definición.
+### 会話で試す
 
-## Desactivar o desinstalar
+> この会話では日本語で答え、専門用語はスペイン語で書いてください。キャッシュを使うと同じデータを何度も読み込まずに済むのはなぜですか。
 
-En Codex, usa el interruptor o la acción de desinstalación del complemento. Para quitar el paquete del perfil de prueba de DSH, usa el siguiente comando en la misma terminal. Abre una conversación nueva para comprobar el resultado.
+最初は「caché（再利用するデータを一時的に保存する仕組み）」のように表示され、同じ回答の中では以後「caché」とだけ書かれます。次の回答では初出時に改めて説明が付きます。「今回だけ専門用語を韓国語で」と頼むと、その回答だけ韓国語になり、次はスペイン語に戻ります。コード、コマンド、パス、原文の引用はそのまま使えます。
 
-```sh
-"$companion_dsh" plugin --profile headless remove dsh-plugin-technical-english-companion
-```
+### Codex にインストールする
 
-Para dejar de usar la entrada dedicada, omite ambos argumentos `--patch` en las conversaciones nuevas. Después de quitar el paquete, no vuelvas a cargar `cordis.responses.patch.yml` ni la configuración que selecciona su proveedor.
+1. [Codex 用 ZIP](https://github.com/Calliope-Nicles/technical-english-companion/releases/download/v4.0.1/technical-english-companion-4.0.1.zip) をダウンロードして展開します。Codex のプラグイン画面で、`.agents/plugins/marketplace.json` が入ったフォルダーをローカルのマーケットプレイスとして追加します。
+2. **Multilingual Terminology Companion** から `technical-english-companion` をインストールまたは更新し、`4.0.1` が有効になっていることを確認します。旧版がある場合は、有効にする配布元を一つにします。
+3. 設定のフック画面で `UserPromptSubmit` と `SessionStart` の内容を確認し、信頼を許可します。どちらも同梱の `src/codex/settings.sh context` を実行し、メッセージ送信時と会話の圧縮時に設定を読み込みます。
 
-El complemento utiliza el modelo y la cuenta que ya tengas configurados. No crea una cuenta adicional ni guarda su propio historial de conversaciones, vocabulario o progreso. Licencia: [MIT](LICENSE).
+### Mac のメニューバーで設定する
 
-
----
-
-# 日本語
-
-**[Multilingual Terminology Companion 日本語ガイド](docs/guide-ja.md)**
-
-このプラグインは、Codex または DeepSeek Harness（DSH）で作業を進めながら、ソフトウェア開発の専門用語を学ぶためのものです。macOS 向けのバージョンはどちらも 4.0.0 です。
-
-旧識別子 `technical-terms-en-zh` または `dsh-plugin-technical-terms-en-zh` を使用している場合は、旧版を無効にしてから `technical-english-companion` または `dsh-plugin-technical-english-companion` を有効にします。一つだけを有効にしてください。日常の環境を保ったまま、以下の手順を独立した環境で利用できます。
-
-## macOS 版のダウンロード
-
-Codex 用の ZIP または DSH 用の .tgz をダウンロードします。[v4.0.0 のダウンロード](https://github.com/Calliope-Nicles/technical-english-companion/releases/tag/v4.0.0)
-
-## 動作
-
-説明と用語の意味は会話の言語に合わせ、専門用語は既定で英語を使います。二つの言語は個別に指定できます。例えば、日本語で説明し、専門用語にスペイン語を使う場合、最初は `bucle（処理を繰り返す仕組み）` と書けます。同じ回答内では `bucle` を使い続け、次の回答では最初に意味を添え直します。
-
-「この会話では」と指定すると、会話内で設定が続きます。「今回の回答だけ」と指定した変更は次の回答で元に戻ります。新しい会話は既定の設定から始まります。コード、コマンド、パス、原文の引用はそのまま保ちます。
-
-## Mac 版 Codex へのインストール
-
-1. 共通 ZIP `technical-english-companion-4.0.0.zip` を入手して展開します。`.tgz` は DSH 専用です。
-2. Codex のプラグイン画面から、展開したフォルダーの絶対パスを使ってプラグインマーケットを追加します。そのフォルダーには `.codex-plugin/plugin.json` と `.agents/plugins/marketplace.json` が必要です。
-3. 配布元 `Multilingual Terminology Companion` から `technical-english-companion` をインストールし、バージョンが `4.0.0` で有効になっていることを確認します。このプラグインは一つの配布元だけを有効にします。
-4. フック設定で `UserPromptSubmit` と `SessionStart` の内容を確認して信頼します。どちらも `src/codex/settings.sh context` で言語設定を読み込みます。
-5. 新しい会話を開いて動作を確認します。
-
-macOS 14 以降で Python 3 と Swift 6 が使える場合は、展開したフォルダーで次のコマンドを実行します。メニューバーの「语言」から本文と用語の言語を選び、注釈の表示を切り替えられます。
+macOS 14 以降で Python 3 と Swift 6 が使える場合は、展開したフォルダーで次のコマンドを実行します。以前のメニューバーアプリが起動中なら、先に終了します。
 
 ```sh
 python3 scripts/build_codex_menu_app.py --output-dir dist/codex-menu
-open "dist/codex-menu/术语设置.app"
+open "dist/codex-menu/专业语言设置.app"
 ```
 
-Codex 公式ドキュメント：[パッケージとローカル配布](https://developers.openai.com/plugins/build/plugins)、[フックの確認と信頼](https://learn.chatgpt.com/docs/hooks)。
+メニューバーのドラゴンフルーツをクリックします。**专业语言标注** で注釈をオン・オフにし、**正文语言** で本文と説明の言語、**专业语言** で用語の言語を選びます。パネルの外をクリックすると閉じます。設定は次のメッセージを送るときに反映されます。
 
-## Mac 版 DSH へのインストール
+### DSH にインストールする
 
-このパッケージは macOS の DSH `0.2.2-rc.1` と `0.2.2-rc.3` にインストールできます。ホストのインターフェースを解決できない場合があるフォルダーリンクは使わず、`.tgz` を展開せずに使います。
-
-デスクトップアプリにインストールするには、次のパスをダウンロード先に置き換えて実行し、DSH を再起動します。
+[DSH 用パッケージ](https://github.com/Calliope-Nicles/technical-english-companion/releases/download/v4.0.1/dsh-plugin-technical-english-companion-4.0.1.tgz)をダウンロードし、`.tgz` のまま保存します。Mac 版 DSH の対応バージョンは `0.2.2-rc.1`、`0.2.2-rc.3`、`0.2.2-rc.5` です。DSH を終了し、ダウンロードしたファイルのあるフォルダーで次のコマンドを実行してから、DSH を開き直します。
 
 ```sh
 companion_dsh="/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"
-"$companion_dsh" plugin --profile desktop add "/absolute/path/to/dsh-plugin-technical-english-companion-4.0.0.tgz" --offline --ignore-scripts
+"$companion_dsh" plugin --profile desktop add "$PWD/dsh-plugin-technical-english-companion-4.0.1.tgz" --offline --ignore-scripts
 ```
+
+バージョンが `4.0.1` で、標準のコンポーネント `technical-english-companion` が有効になっていることを確認します。普段のモデルで新しい会話を開き、上の質問を試してください。停止するときは各アプリのプラグイン画面で無効にできます。
+
+<details>
+<summary>DSH のコマンドライン用プロファイルを分けて試す</summary>
 
 ターミナルで独立したプロファイルを使う場合は、次の手順で設定します。
 
-1. `dsh-plugin-technical-english-companion-4.0.0.tgz` を展開せずに保存します。
+1. `dsh-plugin-technical-english-companion-4.0.1.tgz` を展開せずに保存します。
 2. ターミナルで、`DSH_HOME` の値を独立したテスト用フォルダーに、アーカイブのパスを実際の保存先に置き換えて実行します。
 
 ```sh
 export DSH_HOME="/absolute/path/to/isolated-dsh"
 companion_dsh="/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"
-"$companion_dsh" plugin --profile headless add "/absolute/path/to/dsh-plugin-technical-english-companion-4.0.0.tgz" --offline --ignore-scripts
+"$companion_dsh" plugin --profile headless add "/absolute/path/to/dsh-plugin-technical-english-companion-4.0.1.tgz" --offline --ignore-scripts
 "$companion_dsh" plugin --profile headless list --depth 0
 ```
 
-3. 一覧に `dsh-plugin-technical-english-companion` とバージョン `4.0.0` があることを確認します。インストールだけでは、専用入口は有効になりません。
+3. 一覧に `dsh-plugin-technical-english-companion` とバージョン `4.0.1` があることを確認します。インストールだけでは、専用入口は有効になりません。
 
 既定の入口を使う場合は、設定済みのモデルを保ち、`technical-english-companion` が実行中であることを確認して新しい会話を開きます。手順 4〜7 は専用入口の設定です。
 4. 既存の Responses API（構造化した要求と回答を扱うインターフェース）接続と、Credential reference（DSH に保存済みの認証情報を指す名前）が必要です。アプリへのログインだけでは、この条件を満たすとは限りません。対応する接続と名前がなければ、この入口は利用できません。追加アカウントの作成は不要です。
@@ -355,90 +296,64 @@ companion_session="session-REPLACE_WITH_THE_RETURNED_ID"
 
 専用入口は `technical-english-companion-responses` で、この設定は既定の入口を無効にします。この手順はターミナルでの利用を確認するもので、デスクトップ画面全体の試験を代替しません。
 
-## 使い方の確認
+</details>
 
-> この会話では日本語で答え、専門用語はスペイン語で書いてください。ループの仕組みを説明してください。
+[チェックサム](https://github.com/Calliope-Nicles/technical-english-companion/releases/download/v4.0.1/SHA256SUMS) · [MIT ライセンス](LICENSE) · [Multilingual Terminology Companion 日本語ガイド](docs/guide-ja.md)
 
-説明と用語の意味が日本語で、選んだ専門用語がスペイン語であることを確認します。専門用語の言語だけを一時的に変えることもできます。
+## 한국어
 
-> 今回の回答だけ、専門用語を英語にして、ループを使う例を挙げてください。
+Mac에서 Codex나 DeepSeek Harness(DSH)로 개발하면서 다른 언어의 전문 용어를 익힐 수 있습니다. 설명을 읽을 언어와 용어를 표기할 언어를 따로 선택하세요. 기본값은 대화 언어로 설명하고 용어를 영어로 표기하는 것입니다.
 
-次の通常の回答では専門用語がスペイン語に戻ります。各回答で最初に用語が出るときに意味を添えます。
+### 대화에서 사용해 보기
 
-## 無効化とアンインストール
+> 이 대화에서는 한국어로 답하고 전문 용어는 일본어로 써 주세요. 캐시를 사용하면 같은 데이터를 반복해서 읽는 일이 어떻게 줄어드나요?
 
-Codex ではプラグイン管理画面から無効化またはアンインストールできます。DSH のテスト用プロファイルから削除するには、同じターミナルで次のコマンドを実行します。結果は新しい会話で確認してください。
+처음에는 ‘キャッシュ(다시 쓸 데이터를 잠시 보관하는 공간)’처럼 풀이가 붙고, 같은 답변에서 다시 나올 때는 ‘キャッシュ’만 표시됩니다. 다음 답변에서는 첫 등장에 다시 풀이가 붙습니다. ‘이번 답변에서만 전문 용어를 스페인어로 써 주세요’라고 하면 한 번만 바뀌고 다음 답변부터는 일본어로 돌아옵니다. 코드, 명령어, 경로, 원문 인용은 그대로 유지됩니다.
 
-```sh
-"$companion_dsh" plugin --profile headless remove dsh-plugin-technical-english-companion
-```
+### Codex에 설치하기
 
-専用入口を使わない新しい会話では、二つの `--patch` を両方省きます。削除後は、`cordis.responses.patch.yml` と専用接続先を選ぶ設定を再び読み込まないでください。
+1. [Codex용 ZIP](https://github.com/Calliope-Nicles/technical-english-companion/releases/download/v4.0.1/technical-english-companion-4.0.1.zip)을 내려받아 압축을 풉니다. Codex의 플러그인 화면에서 `.agents/plugins/marketplace.json`이 들어 있는 폴더를 로컬 마켓플레이스로 추가합니다.
+2. **Multilingual Terminology Companion**에서 `technical-english-companion`을 설치하거나 업데이트하고 `4.0.1` 버전이 활성화되어 있는지 확인합니다. 이전 버전이 있으면 한 배포처만 활성화합니다.
+3. 설정의 훅 메뉴에서 `UserPromptSubmit`과 `SessionStart`를 검토한 후 신뢰하도록 설정합니다. 두 훅은 메시지를 보내거나 대화가 압축될 때 패키지의 `src/codex/settings.sh context`를 실행해 언어 설정을 읽습니다.
 
-現在設定しているモデルとアカウントを使います。追加のアカウントは作成せず、プラグイン独自の会話履歴、単語記録、学習進捗も保存しません。ライセンスは [MIT](LICENSE) です。
+### Mac 메뉴 막대에서 설정하기
 
-
----
-
-# 한국어
-
-**[Multilingual Terminology Companion 한국어 안내서](docs/guide-ko.md)**
-
-이 플러그인은 Codex 또는 DeepSeek Harness(DSH)로 작업하면서 소프트웨어 개발 전문 용어를 익히도록 돕습니다. 두 도구 모두 macOS용 4.0.0 버전을 제공합니다.
-
-이전 식별자 `technical-terms-en-zh` 또는 `dsh-plugin-technical-terms-en-zh`를 사용한다면 기존 플러그인을 비활성화한 뒤 `technical-english-companion` 또는 `dsh-plugin-technical-english-companion`을 활성화하세요. 한 개만 활성화하세요. 일상 환경을 유지하면서 아래 절차를 별도 환경에서 사용할 수 있습니다.
-
-## macOS용 다운로드
-
-Codex용 ZIP 또는 DSH용 .tgz를 다운로드하세요. [v4.0.0 다운로드](https://github.com/Calliope-Nicles/technical-english-companion/releases/tag/v4.0.0)
-
-## 동작 방식
-
-기본적으로 설명과 풀이에는 대화의 언어를 쓰고, 전문 용어는 영어로 표기합니다. 두 언어를 따로 지정할 수 있습니다. 예를 들어 한국어로 설명하고 용어는 스페인어로 쓰면 첫 언급은 `función(호출하면 정해진 작업을 수행하는 코드 단위)`이 될 수 있습니다. 같은 답변에서 다시 언급할 때는 `función`을 쓰고, 다음 답변의 첫 언급에는 뜻을 다시 덧붙입니다.
-
-“이 대화에서는”으로 지정한 설정은 대화 안에서 유지되고 “이번 답변만”으로 지정한 변경은 다음 답변에서 원래 설정으로 돌아갑니다. 새 대화는 기본값에서 시작합니다. 코드, 명령어, 경로, 원문 인용은 그대로 보존합니다.
-
-## Mac용 Codex에 설치
-
-1. 공통 ZIP 파일 `technical-english-companion-4.0.0.zip`을 받아 압축을 풉니다. `.tgz` 파일은 DSH 전용입니다.
-2. Codex의 플러그인 화면에서 압축을 푼 폴더의 절대 경로로 플러그인 마켓을 추가합니다. 폴더 안에는 `.codex-plugin/plugin.json`과 `.agents/plugins/marketplace.json`이 있어야 합니다.
-3. `Multilingual Terminology Companion` 배포처에서 `technical-english-companion`을 설치합니다. 버전이 `4.0.0`이고 활성화되어 있는지 확인합니다. 이 플러그인은 한 배포처만 활성화합니다.
-4. 훅 설정에서 `UserPromptSubmit`과 `SessionStart`를 검토한 뒤 신뢰하도록 설정합니다. 두 훅 모두 `src/codex/settings.sh context`로 언어 설정을 읽습니다.
-5. 새 대화를 열어 확인합니다.
-
-Codex 공식 문서: [패키지 및 로컬 배포](https://developers.openai.com/plugins/build/plugins), [훅 검토 및 신뢰](https://learn.chatgpt.com/docs/hooks).
-
-macOS 14 이상에서 Python 3과 Swift 6을 사용할 수 있다면 압축을 푼 폴더에서 아래 명령을 실행하세요. 메뉴 막대의 **语言**을 누르면 두 언어를 선택하거나 용어 풀이를 켜고 끌 수 있습니다.
+macOS 14 이상에 Python 3과 Swift 6이 설치되어 있다면 압축을 푼 폴더에서 아래 명령을 실행하세요. 이전 메뉴 막대 앱이 실행 중이면 먼저 종료합니다.
 
 ```sh
 python3 scripts/build_codex_menu_app.py --output-dir dist/codex-menu
-open "dist/codex-menu/术语设置.app"
+open "dist/codex-menu/专业语言设置.app"
 ```
 
-## Mac용 DSH에 설치
+메뉴 막대의 용과 아이콘을 누릅니다. **专业语言标注**는 주석을 켜거나 끄는 스위치입니다. **正文语言**에서 본문과 풀이의 언어를, **专业语言**에서 용어 표기 언어를 고릅니다. 패널 밖을 누르면 닫히며, 다음 메시지를 보낼 때 설정이 적용됩니다.
 
-macOS의 DSH `0.2.2-rc.1`과 `0.2.2-rc.3`에 설치할 수 있습니다. 폴더 링크는 호스트 인터페이스를 찾지 못할 수 있으므로 `.tgz`의 압축을 풀지 않고 사용하세요.
+### DSH에 설치하기
 
-데스크톱 앱에 설치하려면 아래 경로를 실제 다운로드 경로로 바꾸어 실행한 뒤 DSH를 다시 시작하세요.
+[DSH용 패키지](https://github.com/Calliope-Nicles/technical-english-companion/releases/download/v4.0.1/dsh-plugin-technical-english-companion-4.0.1.tgz)를 내려받아 `.tgz` 파일 그대로 둡니다. 지원하는 Mac용 DSH 버전은 `0.2.2-rc.1`, `0.2.2-rc.3`, `0.2.2-rc.5`입니다. DSH를 종료하고 파일을 내려받은 폴더에서 다음 명령을 실행한 뒤 앱을 다시 엽니다.
 
 ```sh
 companion_dsh="/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"
-"$companion_dsh" plugin --profile desktop add "/absolute/path/to/dsh-plugin-technical-english-companion-4.0.0.tgz" --offline --ignore-scripts
+"$companion_dsh" plugin --profile desktop add "$PWD/dsh-plugin-technical-english-companion-4.0.1.tgz" --offline --ignore-scripts
 ```
+
+플러그인 버전이 `4.0.1`이고 기본 구성 요소 `technical-english-companion`이 활성화되어 있는지 확인하세요. 평소 쓰던 모델로 새 대화를 열어 위 예시를 입력해 보세요. 기능을 끄려면 해당 앱의 플러그인 화면에서 비활성화하세요.
+
+<details>
+<summary>별도의 DSH 명령줄 프로필에서 사용하기</summary>
 
 터미널에서 별도의 프로필을 사용하려면 다음 단계를 따르세요.
 
-1. `dsh-plugin-technical-english-companion-4.0.0.tgz`를 받아 압축을 풀지 않고 저장합니다.
+1. `dsh-plugin-technical-english-companion-4.0.1.tgz`를 받아 압축을 풀지 않고 저장합니다.
 2. 터미널에서 `DSH_HOME` 값을 별도의 테스트 폴더로 바꾸고, 아카이브 경로를 실제 파일 경로로 바꾼 뒤 실행합니다.
 
 ```sh
 export DSH_HOME="/absolute/path/to/isolated-dsh"
 companion_dsh="/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"
-"$companion_dsh" plugin --profile headless add "/absolute/path/to/dsh-plugin-technical-english-companion-4.0.0.tgz" --offline --ignore-scripts
+"$companion_dsh" plugin --profile headless add "/absolute/path/to/dsh-plugin-technical-english-companion-4.0.1.tgz" --offline --ignore-scripts
 "$companion_dsh" plugin --profile headless list --depth 0
 ```
 
-3. 목록의 패키지 이름이 `dsh-plugin-technical-english-companion`인지, 버전 표시가 `4.0.0`인지 확인합니다. 설치만으로는 전용 진입점이 활성화되지 않습니다.
+3. 목록의 패키지 이름이 `dsh-plugin-technical-english-companion`인지, 버전 표시가 `4.0.1`인지 확인합니다. 설치만으로는 전용 진입점이 활성화되지 않습니다.
 
 기본 진입점을 쓰려면 기존 모델 설정을 유지하고 `technical-english-companion` 구성 요소가 실행 중인지 확인한 뒤 새 대화를 여세요. 4–7단계는 전용 진입점을 설정하는 절차입니다.
 4. 기존 Responses API(구조화된 요청과 답변을 처리하는 인터페이스) 연결과 Credential reference(DSH에 이미 저장된 인증 정보를 가리키는 이름)가 필요합니다. 앱 로그인만으로 이 조건이 충족되지는 않습니다. 호환되는 연결과 이름이 없다면 이 진입점을 사용할 수 없습니다. 새 계정은 필요하지 않습니다.
@@ -481,24 +396,6 @@ companion_session="session-REPLACE_WITH_THE_RETURNED_ID"
 
 전용 진입점은 `technical-english-companion-responses`이며 이 설정은 기본 진입점을 비활성화합니다. 이 절차는 터미널 사용을 확인하는 것이며, 전체 데스크톱 화면 시험을 대신하지 않습니다.
 
-## 사용 확인
+</details>
 
-> 이 대화에서는 한국어로 답하고 전문 용어는 스페인어로 써 주세요. 함수가 하는 일을 설명해 주세요.
-
-설명과 풀이가 한국어인지, 선택된 전문 용어가 스페인어인지 확인하세요. 전문 용어 언어만 잠시 바꿀 수도 있습니다.
-
-> 이번 답변만 전문 용어를 영어로 쓰고, 함수를 쓰는 예를 하나 더 들어 주세요.
-
-다음 일반 질문에서는 용어가 스페인어로 돌아갑니다. 각 답변에서 전문 용어를 처음 쓸 때마다 뜻을 덧붙입니다.
-
-## 비활성화 및 제거
-
-Codex에서는 플러그인 관리 화면에서 비활성화하거나 제거할 수 있습니다. DSH 테스트 프로필에서 패키지를 제거하려면 같은 터미널에서 다음 명령을 실행하세요. 새 대화에서 결과를 확인하세요.
-
-```sh
-"$companion_dsh" plugin --profile headless remove dsh-plugin-technical-english-companion
-```
-
-전용 진입점을 사용하지 않는 새 대화에서는 두 `--patch`를 모두 생략하세요. 패키지를 제거한 뒤에는 `cordis.responses.patch.yml`과 전용 연결을 선택하는 설정을 다시 불러오지 마세요.
-
-현재 설정된 모델과 계정을 사용합니다. 추가 계정을 만들지 않으며, 플러그인 자체의 대화 기록, 단어 기록, 학습 진도도 저장하지 않습니다. 라이선스는 [MIT](LICENSE)입니다.
+[체크섬](https://github.com/Calliope-Nicles/technical-english-companion/releases/download/v4.0.1/SHA256SUMS) · [MIT 라이선스](LICENSE) · [Multilingual Terminology Companion 한국어 안내서](docs/guide-ko.md)

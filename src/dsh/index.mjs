@@ -15,11 +15,11 @@ function singleLanguage(name) {
 }
 
 function explicitTurnTerms(text) {
-  const clause = /^\s*(?:仅|只)?(?:这次|本次|本轮)(?:回答)?[，,]?\s*(?:请)?(?:把|将)?(?:专业|技术)?术语(?:名称)?(?:改用|改为|换成|使用|用)(\p{Script=Han}{1,8}[语文])\s*(?:[。！!\n]|$)/u.exec(text);
+  const clause = /^\s*(?:仅|只)?(?:这次|本次|本轮)(?:回答)?[，,]?\s*(?:请)?(?:把|将)?(?:专业语言|(?:专业|技术)?术语)(?:名称)?(?:改用|改为|换成|使用|用)(\p{Script=Han}{1,8}[语文])\s*(?:[。！!\n]|$)/u.exec(text);
   if (!clause || !singleLanguage(clause[1])) return;
   // Leave a later language correction to the ordinary language instructions.
   // 同一消息后面还有改选语言的要求时，交由原有语言规则判断。
-  if (/(?:改用|改为|换成|术语(?:名称)?(?:使用|用))\p{Script=Han}{1,8}[语文]/u.test(text.slice(clause[0].length))) return;
+  if (/(?:改用|改为|换成|(?:专业语言|术语)(?:名称)?(?:使用|用))\p{Script=Han}{1,8}[语文]/u.test(text.slice(clause[0].length))) return;
   return clause[1];
 }
 
@@ -34,7 +34,7 @@ function referenceTemplate(messages, currentText, turnTerms, turn) {
   });
   if (!declaration) return;
   const text = messageText(declaration);
-  const chinese = /^\s*本对话(?:中)?(?:请)?用(\p{Script=Han}{1,8}[语文])回答[，,]\s*(?:专业|技术)?术语(?:名称)?用(\p{Script=Han}{1,8}[语文])\s*(?:[。！!\n]|$)/u.exec(text);
+  const chinese = /^\s*本对话(?:中)?(?:请)?用(\p{Script=Han}{1,8}[语文])回答[，,]\s*(?:专业语言|(?:专业|技术)?术语)(?:名称)?用(\p{Script=Han}{1,8}[语文])\s*(?:[。！!\n]|$)/u.exec(text);
   const korean = /^\s*이 대화에서는\s+([가-힣]+)로\s+답하고\s+전문 용어는\s+([가-힣]+)로\s+써 주세요\s*(?:[.!\n]|$)/u.exec(text);
   const english = /^\s*For this conversation\s*,\s*answer in (\p{L}+) and use (\p{L}+) for technical terms\s*(?:[.!\n]|$)/iu.exec(text);
   const pair = chinese ?? korean ?? english ?? /^\s*Durante esta conversación\s*,\s*responde en (\p{L}+) y usa (?:el )?(\p{L}+) para los términos técnicos\s*(?:[.!\n]|$)/iu.exec(text);

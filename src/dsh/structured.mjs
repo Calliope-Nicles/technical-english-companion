@@ -44,7 +44,7 @@ For English narrative with Japanese terms, a possible answer is {"language":"en"
 Older assistant replies may use rendered prose or the previous JSON format with english instead of name. Always produce the current format. Before emitting it, silently review sentence and repetition counts, terminology and meanings, and unmarked mentions in text. Convert those mentions to concept segments in this generation while leaving ordinary words and literal content intact.`;
 
 function invalid(reason) {
-  return new LlmError(`Terminology output is invalid (${reason}). 术语输出无效（${reason}）。`, 'TERMINOLOGY_FORMAT');
+  return new LlmError(`Terminology output is invalid (${reason}). 专业语言输出无效（${reason}）。`, 'TERMINOLOGY_FORMAT');
 }
 
 function objectWith(value, keys) {

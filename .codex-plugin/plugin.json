@@ -1,7 +1,7 @@
 {
   "name": "technical-english-companion",
-  "version": "4.0.0",
-  "description": "多语言术语伴学 / Learn software development terms with independent choices for the response and terminology languages.",
+  "version": "4.0.1",
+  "description": "专业语言伴学 / Learn software development terms with independent choices for the response and terminology languages.",
   "hooks": "./hooks/hooks.json",
   "interface": {
     "displayName": "Multilingual Terminology Companion",

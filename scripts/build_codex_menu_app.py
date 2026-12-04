@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
-"""Build the macOS terminology menu app. 构建 macOS 术语菜单栏应用。"""
+"""Build the macOS terminology menu app. 构建 macOS 专业语言菜单栏应用。"""
 
 import argparse
+import json
 import platform
 import plistlib
+import shutil
 import subprocess
 import tempfile
 from pathlib import Path
@@ -11,10 +13,11 @@ from pathlib import Path
 
 def main():
     root = Path(__file__).resolve().parents[1]
+    version = json.loads((root / '.codex-plugin/plugin.json').read_text(encoding='utf-8'))['version']
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output-dir', type=Path, default=root / 'dist/codex-menu')
     output = parser.parse_args().output_dir.resolve()
-    app = output / '术语设置.app'
+    app = output / '专业语言设置.app'
     if app.exists():
         parser.error('App already exists; choose a new --output-dir. 应用已存在，请选择新的输出目录。')
 
@@ -24,14 +27,17 @@ def main():
         contents = staged_app / 'Contents'
         binary = contents / 'MacOS/TerminologySettings'
         binary.parent.mkdir(parents=True)
+        resources = contents / 'Resources'
+        resources.mkdir()
+        shutil.copy(root / 'assets/pitaya-menu-template.png', resources)
 
         info = {
             'CFBundleIdentifier': 'io.github.calliope-nicles.terminology-settings',
-            'CFBundleName': '术语设置',
+            'CFBundleName': '专业语言设置',
             'CFBundleExecutable': binary.name,
             'CFBundlePackageType': 'APPL',
-            'CFBundleShortVersionString': '1.0.0',
-            'CFBundleVersion': '1',
+            'CFBundleShortVersionString': version.split('-', 1)[0],
+            'CFBundleVersion': '8',
             'LSMinimumSystemVersion': '14.0',
             'LSUIElement': True,
         }
