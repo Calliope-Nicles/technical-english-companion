@@ -1,6 +1,6 @@
 # Guía en español de Multilingual Terminology Companion
 
-[中文](../README.md#中文) · [English](guide-en.md) · [Español](../README.md#español) · [日本語](guide-ja.md) · [한국어](guide-ko.md)
+[English](../readme.md) · [中文](../readme-cn.md) · [Español](../readme-es.md) · [日本語](../readme-ja.md) · [한국어](../readme-ko.md)
 
 Aprende vocabulario de desarrollo de software mientras trabajas con Codex o DeepSeek Harness (DSH) en tu Mac. Puedes leer las explicaciones en un idioma y los nombres técnicos en otro. Por defecto, las explicaciones siguen el idioma de la conversación y los nombres aparecen en inglés.
 
@@ -12,13 +12,15 @@ La primera mención puede ser «キャッシュ (almacén temporal de datos reut
 
 ## Instalar en Codex
 
-1. Descarga y descomprime el [ZIP para Codex](https://github.com/Calliope-Nicles/technical-english-companion/releases/download/v4.0.1/technical-english-companion-4.0.1.zip). En la sección de complementos, añade como catálogo local la carpeta que contiene `.agents/plugins/marketplace.json`.
-2. Desde **Multilingual Terminology Companion**, instala o actualiza `technical-english-companion`. Comprueba que esté activa la versión `4.0.1`. Si ya tenías el complemento, deja habilitado un solo origen.
+Para instalar la aplicación en el Mac, abre `专业语言伴学-4.0.2.dmg`, arrástrala a Aplicaciones, ábrela desde allí y sigue el paso 3. Para crear la imagen de disco desde el repositorio de desarrollo, ejecuta `python3 scripts/build_codex_installer.py` en macOS 14 o posterior con Python 3 y Swift 6.
+
+1. Para instalar desde el ZIP, descomprime `technical-english-companion-4.0.2.zip`. En la sección de complementos de Codex, añade como catálogo local la carpeta que contiene `.agents/plugins/marketplace.json`.
+2. Desde **Multilingual Terminology Companion**, instala o actualiza `technical-english-companion`. Comprueba que esté activa la versión `4.0.2`. Si ya tenías el complemento, deja habilitado un solo origen.
 3. En los ajustes de hooks, revisa y autoriza `UserPromptSubmit` y `SessionStart`. Ambos ejecutan `src/codex/settings.sh context` al enviar un mensaje o al compactar la conversación.
 
 ## Usar la barra de menús del Mac
 
-En macOS 14 o posterior con Python 3 y Swift 6, ejecuta estos comandos desde la carpeta descomprimida. Si la utilidad anterior sigue abierta, ciérrala primero.
+La aplicación del DMG incluye la utilidad de la barra de menús. Si instalaste desde el ZIP, ejecuta estos comandos desde la carpeta descomprimida en macOS 14 o posterior con Python 3 y Swift 6. Si la utilidad anterior sigue abierta, ciérrala primero.
 
 ```sh
 python3 scripts/build_codex_menu_app.py --output-dir dist/codex-menu
@@ -29,31 +31,31 @@ Haz clic en la pitaya de la barra de menús. **专业语言标注** activa o des
 
 ## Instalar en DSH
 
-Descarga el [paquete para DSH](https://github.com/Calliope-Nicles/technical-english-companion/releases/download/v4.0.1/dsh-plugin-technical-english-companion-4.0.1.tgz) y conserva el archivo `.tgz` sin descomprimir. Las versiones compatibles de DSH para Mac son `0.2.2-rc.1`, `0.2.2-rc.3` y `0.2.2-rc.5`. Cierra DSH, ejecuta lo siguiente en la carpeta de la descarga y vuelve a abrir la aplicación.
+Conserva `dsh-plugin-technical-english-companion-4.0.2.tgz` sin descomprimir. Desde el repositorio de desarrollo, `python3 scripts/package_release.py` genera el ZIP para Codex y el archivo para DSH en `dist/release-4.0.2/`. Las versiones compatibles de DSH para Mac son `0.2.2-rc.1`, `0.2.2-rc.3` y `0.2.2-rc.5`. Cierra DSH, ejecuta lo siguiente en la carpeta de la descarga y vuelve a abrir la aplicación.
 
 ```sh
 companion_dsh="/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"
-"$companion_dsh" plugin --profile desktop add "$PWD/dsh-plugin-technical-english-companion-4.0.1.tgz" --offline --ignore-scripts
+"$companion_dsh" plugin --profile desktop add "$PWD/dsh-plugin-technical-english-companion-4.0.2.tgz" --offline --ignore-scripts
 ```
 
-Comprueba que la versión sea `4.0.1` y que el componente predeterminado `technical-english-companion` esté activo. Abre una conversación con tu modelo habitual y prueba el ejemplo anterior. Puedes desactivar el complemento desde la aplicación donde lo instalaste.
+Comprueba que la versión sea `4.0.2` y que el componente predeterminado `technical-english-companion` esté activo. Abre una conversación con tu modelo habitual y prueba el ejemplo anterior. Puedes desactivar el complemento desde la aplicación donde lo instalaste.
 
 <details>
 <summary>Usar un perfil aislado de DSH desde el terminal</summary>
 
 Para un perfil de terminal independiente, sigue estos pasos.
 
-1. Guarda `dsh-plugin-technical-english-companion-4.0.1.tgz` sin descomprimir.
+1. Guarda `dsh-plugin-technical-english-companion-4.0.2.tgz` sin descomprimir.
 2. En Terminal, sustituye la ruta de `DSH_HOME` por una carpeta de prueba independiente y la ruta del archivo por la de tu descarga.
 
 ```sh
 export DSH_HOME="/absolute/path/to/isolated-dsh"
 companion_dsh="/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"
-"$companion_dsh" plugin --profile headless add "/absolute/path/to/dsh-plugin-technical-english-companion-4.0.1.tgz" --offline --ignore-scripts
+"$companion_dsh" plugin --profile headless add "/absolute/path/to/dsh-plugin-technical-english-companion-4.0.2.tgz" --offline --ignore-scripts
 "$companion_dsh" plugin --profile headless list --depth 0
 ```
 
-3. Comprueba que la lista incluya `dsh-plugin-technical-english-companion` y la versión `4.0.1`. Instalar el paquete no activa por sí solo la entrada dedicada.
+3. Comprueba que la lista incluya `dsh-plugin-technical-english-companion` y la versión `4.0.2`. Instalar el paquete no activa por sí solo la entrada dedicada.
 
 Para usar la entrada predeterminada, conserva el modelo que ya tengas configurado, comprueba que el componente `technical-english-companion` esté en ejecución y abre una conversación nueva. Los pasos 4–7 son para la entrada dedicada.
 4. Necesitas una conexión existente compatible con Responses API (interfaz de solicitudes y respuestas estructuradas) y una Credential reference (nombre de una credencial ya guardada por DSH). El inicio de sesión de la aplicación no garantiza estos requisitos. Sin una conexión y una referencia compatibles, esta entrada no puede utilizarse; no necesitas abrir otra cuenta.
@@ -98,4 +100,4 @@ La entrada dedicada es `technical-english-companion-responses`; su configuració
 
 </details>
 
-[Sumas de verificación](https://github.com/Calliope-Nicles/technical-english-companion/releases/download/v4.0.1/SHA256SUMS) · [Licencia MIT](../LICENSE)
+[Descargas y sumas de verificación de las versiones publicadas](https://github.com/Calliope-Nicles/technical-english-companion/releases) · [Licencia MIT](../LICENSE)

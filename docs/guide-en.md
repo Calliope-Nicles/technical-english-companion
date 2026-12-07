@@ -1,6 +1,6 @@
 # English guide to Multilingual Terminology Companion
 
-[中文](../README.md#中文) · [English](../README.md#english) · [Español](guide-es.md) · [日本語](guide-ja.md) · [한국어](guide-ko.md)
+[English](../readme.md) · [中文](../readme-cn.md) · [Español](../readme-es.md) · [日本語](../readme-ja.md) · [한국어](../readme-ko.md)
 
 Learn software development vocabulary while working in Codex or DeepSeek Harness (DSH) on your Mac. Choose one language for explanations and another for technical names. By default, explanations follow the conversation and names appear in English.
 
@@ -12,13 +12,15 @@ The first mention might read “キャッシュ (temporary storage for data you 
 
 ## Install in Codex
 
-1. Download and extract the [Codex ZIP](https://github.com/Calliope-Nicles/technical-english-companion/releases/download/v4.0.1/technical-english-companion-4.0.1.zip). In the Codex plugins view, add the extracted folder containing `.agents/plugins/marketplace.json` as a local marketplace.
-2. Install or update `technical-english-companion` from **Multilingual Terminology Companion**. Check that version `4.0.1` is enabled. If upgrading, keep one source for the plugin enabled.
+For a drag-and-drop installation, open `专业语言伴学-4.0.2.dmg`, drag the app to Applications, then launch the installed copy and follow step 3. To build the disk image from the development checkout, run `python3 scripts/build_codex_installer.py` on macOS 14 or later with Python 3 and Swift 6.
+
+1. For the ZIP installation, extract `technical-english-companion-4.0.2.zip`. In the Codex plugins view, add the extracted folder containing `.agents/plugins/marketplace.json` as a local marketplace.
+2. Install or update `technical-english-companion` from **Multilingual Terminology Companion**. Check that version `4.0.2` is enabled. If upgrading, keep one source for the plugin enabled.
 3. In **Settings → Hooks**, review and trust `UserPromptSubmit` and `SessionStart`. Both run the bundled `src/codex/settings.sh context` to load your choices when you send a message or when Codex compacts a conversation.
 
 ## Use the Mac menu bar
 
-On macOS 14 or later with Python 3 and Swift 6, run these commands in the extracted folder. If the previous menu helper is open, quit it before starting the new one.
+The drag-and-drop app includes the menu bar helper. For a ZIP installation on macOS 14 or later with Python 3 and Swift 6, run these commands in the extracted folder. If the previous menu helper is open, quit it before starting the new one.
 
 ```sh
 python3 scripts/build_codex_menu_app.py --output-dir dist/codex-menu
@@ -29,14 +31,14 @@ Click the dragon fruit in the menu bar. **专业语言标注** turns annotations
 
 ## Install in DSH
 
-Download the [DSH package](https://github.com/Calliope-Nicles/technical-english-companion/releases/download/v4.0.1/dsh-plugin-technical-english-companion-4.0.1.tgz) and keep the `.tgz` intact. Supported Mac versions of DSH are `0.2.2-rc.1`, `0.2.2-rc.3`, and `0.2.2-rc.5`. Quit DSH, run the following from the folder containing the download, then reopen the app.
+Keep `dsh-plugin-technical-english-companion-4.0.2.tgz` intact. From the development checkout, `python3 scripts/package_release.py` creates both the Codex ZIP and the DSH archive in `dist/release-4.0.2/`. Supported Mac versions of DSH are `0.2.2-rc.1`, `0.2.2-rc.3`, and `0.2.2-rc.5`. Quit DSH, run the following from the folder containing the download, then reopen the app.
 
 ```sh
 companion_dsh="/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"
-"$companion_dsh" plugin --profile desktop add "$PWD/dsh-plugin-technical-english-companion-4.0.1.tgz" --offline --ignore-scripts
+"$companion_dsh" plugin --profile desktop add "$PWD/dsh-plugin-technical-english-companion-4.0.2.tgz" --offline --ignore-scripts
 ```
 
-Confirm that version `4.0.1` and the default `technical-english-companion` component are enabled. Start a new chat with your usual model and try the example above. To turn the plugin off, disable it in the host application's plugins view.
+Confirm that version `4.0.2` and the default `technical-english-companion` component are enabled. Start a new chat with your usual model and try the example above. To turn the plugin off, disable it in the host application's plugins view.
 
 <details>
 <summary>Use an isolated DSH command-line profile</summary>
@@ -46,7 +48,7 @@ Choose a fresh folder for the profile and run these commands from the folder con
 ```sh
 export DSH_HOME="/absolute/path/to/isolated-dsh"
 companion_dsh="/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"
-"$companion_dsh" plugin --profile headless add "$PWD/dsh-plugin-technical-english-companion-4.0.1.tgz" --offline --ignore-scripts
+"$companion_dsh" plugin --profile headless add "$PWD/dsh-plugin-technical-english-companion-4.0.2.tgz" --offline --ignore-scripts
 "$companion_dsh" plugin --profile headless list --depth 0
 ```
 
@@ -54,4 +56,4 @@ For the optional `technical-english-companion-responses` component, use the pack
 
 </details>
 
-[Release checksums](https://github.com/Calliope-Nicles/technical-english-companion/releases/download/v4.0.1/SHA256SUMS) · [MIT license](../LICENSE)
+[Published downloads and checksums](https://github.com/Calliope-Nicles/technical-english-companion/releases) · [MIT license](../LICENSE)

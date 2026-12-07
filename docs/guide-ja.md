@@ -1,6 +1,6 @@
 # Multilingual Terminology Companion 日本語ガイド
 
-[中文](../README.md#中文) · [English](guide-en.md) · [Español](guide-es.md) · [日本語](../README.md#日本語) · [한국어](guide-ko.md)
+[English](../readme.md) · [中文](../readme-cn.md) · [Español](../readme-es.md) · [日本語](../readme-ja.md) · [한국어](../readme-ko.md)
 
 Mac の Codex や DeepSeek Harness（DSH）で開発を進めながら、ソフトウェアの専門用語を学べます。説明を読む言語と、用語を表記する言語は別々に選べます。初期設定では説明に会話の言語を使い、用語を英語で表記します。
 
@@ -12,13 +12,15 @@ Mac の Codex や DeepSeek Harness（DSH）で開発を進めながら、ソフ�
 
 ## Codex にインストールする
 
-1. [Codex 用 ZIP](https://github.com/Calliope-Nicles/technical-english-companion/releases/download/v4.0.1/technical-english-companion-4.0.1.zip) をダウンロードして展開します。Codex のプラグイン画面で、`.agents/plugins/marketplace.json` が入ったフォルダーをローカルのマーケットプレイスとして追加します。
-2. **Multilingual Terminology Companion** から `technical-english-companion` をインストールまたは更新し、`4.0.1` が有効になっていることを確認します。旧版がある場合は、有効にする配布元を一つにします。
+ドラッグしてインストールするには、`专业语言伴学-4.0.2.dmg` を開き、アプリを「アプリケーション」にドラッグします。コピー先から起動し、手順 3 でフックを許可します。ディスクイメージは、Python 3 と Swift 6 を備えた macOS 14 以降で、開発用ソースのルートから `python3 scripts/build_codex_installer.py` を実行して作成できます。
+
+1. ZIP からインストールする場合は、`technical-english-companion-4.0.2.zip` を展開します。Codex のプラグイン画面で、`.agents/plugins/marketplace.json` が入ったフォルダーをローカルのマーケットプレイスとして追加します。
+2. **Multilingual Terminology Companion** から `technical-english-companion` をインストールまたは更新し、`4.0.2` が有効になっていることを確認します。旧版がある場合は、有効にする配布元を一つにします。
 3. 設定のフック画面で `UserPromptSubmit` と `SessionStart` の内容を確認し、信頼を許可します。どちらも同梱の `src/codex/settings.sh context` を実行し、メッセージ送信時と会話の圧縮時に設定を読み込みます。
 
 ## Mac のメニューバーで設定する
 
-macOS 14 以降で Python 3 と Swift 6 が使える場合は、展開したフォルダーで次のコマンドを実行します。以前のメニューバーアプリが起動中なら、先に終了します。
+DMG にはメニューバー用のアプリが付属します。ZIP からインストールした場合は、Python 3 と Swift 6 が使える macOS 14 以降で、展開したフォルダーから次のコマンドを実行します。以前のメニューバーアプリが起動中なら、先に終了します。
 
 ```sh
 python3 scripts/build_codex_menu_app.py --output-dir dist/codex-menu
@@ -29,31 +31,31 @@ open "dist/codex-menu/专业语言设置.app"
 
 ## DSH にインストールする
 
-[DSH 用パッケージ](https://github.com/Calliope-Nicles/technical-english-companion/releases/download/v4.0.1/dsh-plugin-technical-english-companion-4.0.1.tgz)をダウンロードし、`.tgz` のまま保存します。Mac 版 DSH の対応バージョンは `0.2.2-rc.1`、`0.2.2-rc.3`、`0.2.2-rc.5` です。DSH を終了し、ダウンロードしたファイルのあるフォルダーで次のコマンドを実行してから、DSH を開き直します。
+`dsh-plugin-technical-english-companion-4.0.2.tgz` は展開せずに使います。開発用ソースのルートで `python3 scripts/package_release.py` を実行すると、Codex 用 ZIP と DSH 用パッケージが `dist/release-4.0.2/` に生成されます。Mac 版 DSH の対応バージョンは `0.2.2-rc.1`、`0.2.2-rc.3`、`0.2.2-rc.5` です。DSH を終了し、ダウンロードしたファイルのあるフォルダーで次のコマンドを実行してから、DSH を開き直します。
 
 ```sh
 companion_dsh="/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"
-"$companion_dsh" plugin --profile desktop add "$PWD/dsh-plugin-technical-english-companion-4.0.1.tgz" --offline --ignore-scripts
+"$companion_dsh" plugin --profile desktop add "$PWD/dsh-plugin-technical-english-companion-4.0.2.tgz" --offline --ignore-scripts
 ```
 
-バージョンが `4.0.1` で、標準のコンポーネント `technical-english-companion` が有効になっていることを確認します。普段のモデルで新しい会話を開き、上の質問を試してください。停止するときは各アプリのプラグイン画面で無効にできます。
+バージョンが `4.0.2` で、標準のコンポーネント `technical-english-companion` が有効になっていることを確認します。普段のモデルで新しい会話を開き、上の質問を試してください。停止するときは各アプリのプラグイン画面で無効にできます。
 
 <details>
 <summary>DSH のコマンドライン用プロファイルを分けて試す</summary>
 
 ターミナルで独立したプロファイルを使う場合は、次の手順で設定します。
 
-1. `dsh-plugin-technical-english-companion-4.0.1.tgz` を展開せずに保存します。
+1. `dsh-plugin-technical-english-companion-4.0.2.tgz` を展開せずに保存します。
 2. ターミナルで、`DSH_HOME` の値を独立したテスト用フォルダーに、アーカイブのパスを実際の保存先に置き換えて実行します。
 
 ```sh
 export DSH_HOME="/absolute/path/to/isolated-dsh"
 companion_dsh="/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh"
-"$companion_dsh" plugin --profile headless add "/absolute/path/to/dsh-plugin-technical-english-companion-4.0.1.tgz" --offline --ignore-scripts
+"$companion_dsh" plugin --profile headless add "/absolute/path/to/dsh-plugin-technical-english-companion-4.0.2.tgz" --offline --ignore-scripts
 "$companion_dsh" plugin --profile headless list --depth 0
 ```
 
-3. 一覧に `dsh-plugin-technical-english-companion` とバージョン `4.0.1` があることを確認します。インストールだけでは、専用入口は有効になりません。
+3. 一覧に `dsh-plugin-technical-english-companion` とバージョン `4.0.2` があることを確認します。インストールだけでは、専用入口は有効になりません。
 
 既定の入口を使う場合は、設定済みのモデルを保ち、`technical-english-companion` が実行中であることを確認して新しい会話を開きます。手順 4〜7 は専用入口の設定です。
 4. 既存の Responses API（構造化した要求と回答を扱うインターフェース）接続と、Credential reference（DSH に保存済みの認証情報を指す名前）が必要です。アプリへのログインだけでは、この条件を満たすとは限りません。対応する接続と名前がなければ、この入口は利用できません。追加アカウントの作成は不要です。
@@ -98,4 +100,4 @@ companion_session="session-REPLACE_WITH_THE_RETURNED_ID"
 
 </details>
 
-[チェックサム](https://github.com/Calliope-Nicles/technical-english-companion/releases/download/v4.0.1/SHA256SUMS) · [MIT ライセンス](../LICENSE)
+[公開版のダウンロードとチェックサム](https://github.com/Calliope-Nicles/technical-english-companion/releases) · [MIT ライセンス](../LICENSE)

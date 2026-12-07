@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ko" width="600" height="246" viewBox="0 0 600 246" role="img" aria-labelledby="title desc">
+  <title id="title">사진 예시의 설정</title>
+  <desc id="desc">사진 이름 바꾸기 예시의 설정. 용어 풀이를 켜고 본문 언어는 한국어, 용어 언어는 영어로 선택합니다.</desc>
+  <rect width="600" height="246" rx="16" fill="#f6efe5"/>
+  <g id="menu-bar">
+    <path d="M0 32h125q7 0 7 7v28q0 7-7 7H0Z" fill="#eadfd7"/>
+    <rect x="55" y="36" width="38" height="34" rx="6" fill="#43331e"/>
+    <g transform="translate(60 39) scale(.24)" fill="#fff5e5">
+      <path d="M76 3c2-6 8-3 7 5 0 7-5 12-2 17 3 6 9 11 10 19 3 0 5-4 5-7 7 12-3 21-3 29 0 9 6 19-3 31-5 6-11 10-18 12 0 5-1 7-6 7s-6-2-6-6H50c-1 5-2 6-6 6-5 0-6-2-6-7-15-7-25-29-19-45 1-2 3 1 4 4-1-6 4-11 3-16-3-10 1-18 7-22 3-1 0 8 2 9C42 19 67 20 76 3Z"/>
+      <path d="M38 96c3-12 15-13 23-21-4 15-16 13-23 21Zm36-31c4-12 12-10 18-16-3 10-11 10-18 16Z" fill="#43331e"/>
+      <g fill="#43331e"><circle cx="44" cy="50" r="4.5"/><circle cx="69" cy="50" r="4.5"/></g>
+      <path d="M52 55q4 5 9-1" fill="none" stroke="#43331e" stroke-width="3" stroke-linecap="round"/>
+    </g>
+    <path d="M74 82v39q0 14 15 14h39m-8-8 8 8-8 8" fill="none" stroke="#70522c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+
+  <g id="settings-panel" font-family="'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans CJK KR', sans-serif" fill="#43331e">
+    <rect x="145" y="19" width="431" height="208" rx="13" fill="#fffaf2" stroke="#cdbcb6" stroke-width="1.5"/>
+    <text x="165" y="57" font-size="24" font-weight="650">사진 예시의 설정</text>
+    <path d="M165 117h390m-390 52h390" stroke="#e1d5ce" stroke-width="1.4"/>
+    <g font-size="20">
+      <text x="165" y="96">전문 용어 풀이</text>
+      <text x="165" y="150">본문 언어</text>
+      <text x="165" y="201">용어 언어</text>
+    </g>
+    <rect x="507" y="75" width="48" height="25" rx="12.5" fill="#70522c"/>
+    <path d="m514 87 3 3 5-6" fill="none" stroke="#fffaf2" stroke-width="1.7" stroke-linecap="round"/>
+    <circle cx="542" cy="87.5" r="9" fill="#fffaf2"/>
+    <g fill="#f4ebdf" stroke="#d6c8bd">
+      <rect x="382" y="124" width="173" height="35" rx="6"/>
+      <rect x="382" y="176" width="173" height="35" rx="6"/>
+    </g>
+    <g font-size="19">
+      <text id="response-language" x="395" y="149">한국어</text>
+      <text id="term-language" x="395" y="201">영어</text>
+    </g>
+    <path d="m533 140 5 5 5-5m-10 52 5 5 5-5" fill="none" stroke="#70522c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ja" width="1200" height="356" viewBox="0 0 1200 356" role="img" aria-labelledby="title desc">
+  <title id="title">索引 · データベースの検索</title>
+  <desc id="desc">索引から表の該当行を指す矢印と単語カード。スペイン語の índice に初出時だけ日本語の説明が付きます。</desc>
+  <rect width="1200" height="356" rx="20" fill="#272c4b"/>
+  <path d="M24 0v356" stroke="#4a5279" stroke-width="2"/>
+  <g id="entry" transform="translate(64 0)" font-family="'Hiragino Sans', 'Yu Gothic', 'Noto Sans CJK JP', sans-serif">
+    <text x="0" y="62" fill="#d9d8fc" font-size="25">データベースの検索</text>
+    <text id="headword" x="-5" y="215" fill="#fff5e5" font-family="'Hiragino Mincho ProN', 'Yu Mincho', 'Noto Serif CJK JP', serif" font-size="141" font-style="normal" font-weight="600">索引</text>
+    <path d="M4 237q139 -8 278 -3" fill="none" stroke="#b2bbff" stroke-width="5" stroke-linecap="round"/>
+    <g id="illustration" transform="translate(430 129)" fill="none" stroke="#b2bbff" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="42" y="6" width="63" height="69" rx="3"/>
+      <path d="M43 23h61M43 41h61M43 58h61M54 15h26m-26 18h38m-38 18h23m-23 16h31"/>
+      <path d="M1 10h15v23h20m-7-7 7 7-7 7"/>
+    </g>
+    <text id="language-pair" x="0" y="305" fill="#fff5e5" font-size="28">日本語の説明 · スペイン語の用語</text>
+  </g>
+  <g id="index-cards">
+    <g transform="translate(692 60) rotate(7 210 125)">
+      <path d="M0 17Q0 8 9 8h277l10-17h83q6 0 9 5l7 12h29q8 0 8 9v222q0 9-9 9H9q-9 0-9-9Z" fill="#dfc0ad" stroke="#27192d" stroke-width="3"/>
+      <path d="M17 229h396" stroke="#8a9f69" stroke-width="2"/>
+    </g>
+    <g transform="translate(671 56) rotate(2 219 126)">
+      <rect width="441" height="256" x="0" y="5" rx="9" fill="#a7afd8" stroke="#27192d" stroke-width="3"/>
+      <path d="M14 246h412" stroke="#a73f69" stroke-width="2"/>
+    </g>
+    <g transform="translate(666 45) rotate(-5 218 126)">
+      <rect x="0" y="4" width="441" height="256" rx="9" fill="#b79d99" stroke="#27192d" stroke-width="3"/>
+      <rect width="441" height="254" rx="9" fill="#fff5e5" stroke="#27192d" stroke-width="3"/>
+      <path d="M19 53h401" stroke="#dec9bf" stroke-width="2"/>
+      <rect x="25" y="13" width="87" height="31" rx="4" fill="#272c4b"/>
+      <text x="68.5" y="35" text-anchor="middle" fill="#fff5e5" font-family="'Hiragino Sans', 'Yu Gothic', 'Noto Sans CJK JP', sans-serif" font-size="20">初出</text>
+      <text id="term" x="25" y="119" fill="#272c4b" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="68">índice</text>
+      <text id="definition" x="25" y="159" fill="#515487" font-family="'Hiragino Sans', 'Yu Gothic', 'Noto Sans CJK JP', sans-serif" font-size="26">（目的の行を探すための目印）</text>
+      <path d="M26 182h387" stroke="#dec9bf" stroke-width="2"/>
+      <text x="26" y="226" fill="#515487" font-family="'Hiragino Sans', 'Yu Gothic', 'Noto Sans CJK JP', sans-serif" font-size="21">次の表記</text>
+      <text id="repeat" x="152" y="226" fill="#272c4b" font-family="Georgia, 'Times New Roman', serif" font-size="32">índice</text>
+      <path d="M314 216h87" fill="none" stroke="#c4aba7" stroke-width="4" stroke-linecap="round"/>
+      <g id="pitaya-bookmark" transform="translate(349 -11)">
+        <path d="M0 0h66v83L33 70 0 83Z" fill="#f4a1bb" stroke="#49223f" stroke-width="2"/>
+        <g transform="translate(7 2) scale(1.52)" shape-rendering="crispEdges">
+          <path d="M23 1h5v7h-2v4h3v3h2v5h-1v5h-2v4h-2v4h-3v3h-3v2h-3v-2h-5v2H9v-3H7v-3H5v-4H3v-4H2v-6h3v-5h2v-4h3v2h3V9h3V6h4V4h3Z" fill="#8c194b"/>
+          <path d="M22 5h3v5h-2v3h4v4h2v6h-2v4h-2v4h-3v3H10v-2H7v-4H5v-5H4v-4h3v-5h3v-2h5v-2h3V8h4Z" fill="#ed3278"/>
+          <path d="M12 12h5V9h5V6h3V4h2V1h-4v3h-4v3h-4v2h-3ZM4 18h3v-4h4v-4H8v3H6v2H4Zm22 2h3v-3h2v-3h2v6h-2v3h-5Zm-1 10h3v-3h3v-3h-4v2h-2ZM3 23h2v3h3v3H5v-2H3Z" fill="#a5c638"/>
+          <path d="M10 18h3v3h-3Zm10 0h3v3h-3Zm-6 4h2v1h2v-1h2v2h-2v1h-2v-1h-2Z" fill="#43132f"/>
+          <path d="M8 22h4v2H8Zm14 0h4v2h-4Z" fill="#ffaabf"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

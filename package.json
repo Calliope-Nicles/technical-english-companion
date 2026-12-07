@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-technical-english-companion",
-  "version": "4.0.1",
+  "version": "4.0.2",
   "description": "专业语言伴学 / Multilingual Terminology Companion. Learn software development terms with independent choices for the response and terminology languages.",
   "type": "module",
   "main": "src/dsh/index.mjs",
